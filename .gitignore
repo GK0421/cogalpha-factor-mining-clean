@@ -23,6 +23,8 @@ logs/*
 !data/.gitkeep
 !results/.gitkeep
 !results/final_factor_library/.gitkeep
+!results/experiments/.gitkeep
+!results/cache/.gitkeep
 
 # Pytest
 .pytest_cache/

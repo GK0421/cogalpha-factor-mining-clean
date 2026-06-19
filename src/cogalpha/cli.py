@@ -1,12 +1,17 @@
 """CLI for CogAlpha factor mining."""
 import argparse
+import json
 import os
+import random
 import sys
 from pathlib import Path
+
+import numpy as np
 
 from cogalpha.config import load_config
 from cogalpha.data.synthetic import generate_synthetic_ohlcv, save_synthetic, load_synthetic
 from cogalpha.data.validator import DataValidator
+from cogalpha.data import akshare_loader
 from cogalpha.llm.mock_provider import MockLLMProvider
 from cogalpha.llm.openai_provider import OpenAICompatibleProvider
 from cogalpha.factors.parser import FactorParser
@@ -14,7 +19,9 @@ from cogalpha.factors.quality import QualityChecker
 from cogalpha.factors.leakage import LeakageDetector
 from cogalpha.factors.evaluator import FactorEvaluator
 from cogalpha.reports.report_writer import ReportWriter
+from cogalpha.reports.audit_report import AuditReportWriter
 from cogalpha.agents.agent import AgentRegistry
+from cogalpha.experiments.runner import ExperimentRunner
 
 
 def _get_llm_provider(config):
@@ -32,7 +39,7 @@ def _get_llm_provider(config):
             cfg = config.api.qwen
         else:
             cfg = config.api.openai
-        
+
         api_key = cfg.api_key
         if not api_key or api_key.startswith("${"):
             raise ValueError(
@@ -78,10 +85,35 @@ def cmd_validate_data(args):
     sys.exit(0 if ok else 1)
 
 
+def cmd_download_data(args):
+    """Download real A-share data using AKShare and save to data/."""
+    config = load_config(args.config)
+    data_cfg = config.data
+    path = Path(data_cfg.path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    print(f"Downloading real A-share data via AKShare...")
+    start_date = data_cfg.train_start.replace("-", "")
+    test_end = data_cfg.test_end.replace("-", "")
+    df = akshare_loader.fetch_ashare_daily(
+        start_date=start_date,
+        end_date=test_end,
+        symbols=getattr(data_cfg, "symbols", None),
+        adj=getattr(data_cfg, "adjust", "qfq"),
+    )
+    akshare_loader.save_to_parquet(df, str(path))
+    print(f"Saved {len(df)} rows to {path}")
+
+
 def cmd_run_mvp(args):
     """Run the full MVP pipeline."""
     config = load_config(args.config)
     data_path = config.data.path
+
+    if args.seed is not None:
+        np.random.seed(args.seed)
+        random.seed(args.seed)
+        print(f"Random seed set to {args.seed}")
 
     # 1. Generate/load synthetic data
     if not Path(data_path).exists():
@@ -149,6 +181,74 @@ def cmd_run_mvp(args):
     print(f"Reports saved to {output_dir}")
 
 
+def cmd_run_real(args):
+    """Run the full pipeline with real data and a real LLM provider."""
+    config = load_config(args.config)
+
+    # Force real data source and provider if not explicitly set
+    if getattr(config.data, "source", "synthetic") == "synthetic":
+        print("Note: config data.source is 'synthetic'. For real data, set source to 'akshare'.")
+
+    if config.api.provider == "mock":
+        print("Warning: provider is 'mock' in config. For real runs, set provider to 'deepseek'.")
+
+    runner = ExperimentRunner(config)
+    if args.seed is not None:
+        runner.set_seed(args.seed)
+    result = runner.run(run_id=args.run_id, dry_run=args.dry_run)
+    print(f"Run completed: {result['run_id']}")
+    if result.get('dry_run'):
+        print("Dry run mode — no API calls were made.")
+
+
+def cmd_audit_run(args):
+    """Print the manifest and available reports for a given run."""
+    run_dir = Path("results/experiments") / args.run_id
+    if not run_dir.exists():
+        print(f"Run directory not found: {run_dir}")
+        sys.exit(1)
+
+    manifest_path = run_dir / "manifest.json"
+    if manifest_path.exists():
+        print("=== Manifest ===")
+        print(manifest_path.read_text(encoding="utf-8"))
+    else:
+        print("No manifest.json found.")
+
+    print("\n=== Available Reports ===")
+    for f in sorted(run_dir.iterdir()):
+        if f.is_file():
+            print(f"  {f.name} ({f.stat().st_size} bytes)")
+
+
+def cmd_list_runs(args):
+    """List all experiment directories in results/experiments/."""
+    experiments_dir = Path("results/experiments")
+    if not experiments_dir.exists():
+        print("No experiments directory found.")
+        sys.exit(1)
+
+    runs = [d for d in experiments_dir.iterdir() if d.is_dir()]
+    if not runs:
+        print("No experiment runs found.")
+        sys.exit(1)
+
+    print(f"{'Run ID':<25} {'Status':<12} {'Factors':<10}")
+    print("-" * 50)
+    for run in sorted(runs, key=lambda x: x.name):
+        manifest_path = run / "manifest.json"
+        status = "unknown"
+        num_factors = "?"
+        if manifest_path.exists():
+            try:
+                data = json.loads(manifest_path.read_text(encoding="utf-8"))
+                status = data.get("status", "unknown")
+                num_factors = str(data.get("num_factors_generated", "?"))
+            except Exception:
+                pass
+        print(f"{run.name:<25} {status:<12} {num_factors:<10}")
+
+
 def cmd_report(args):
     """Generate reports from existing results."""
     output_dir = Path("./results/final_factor_library/")
@@ -173,10 +273,33 @@ def main():
     p_validate.add_argument("--config", required=True, help="Path to config YAML")
     p_validate.set_defaults(func=cmd_validate_data)
 
+    # download-data
+    p_download = subparsers.add_parser("download-data", help="Download real A-share data via AKShare")
+    p_download.add_argument("--config", required=True, help="Path to config YAML")
+    p_download.set_defaults(func=cmd_download_data)
+
     # run-mvp
     p_run = subparsers.add_parser("run-mvp", help="Run the full MVP pipeline")
     p_run.add_argument("--config", required=True, help="Path to config YAML")
+    p_run.add_argument("--seed", type=int, default=None, help="Random seed for reproducibility")
     p_run.set_defaults(func=cmd_run_mvp)
+
+    # run-real
+    p_run_real = subparsers.add_parser("run-real", help="Run the full pipeline with real data and LLM")
+    p_run_real.add_argument("--config", required=True, help="Path to config YAML")
+    p_run_real.add_argument("--run-id", default=None, help="Optional run ID (defaults to timestamp)")
+    p_run_real.add_argument("--seed", type=int, default=None, help="Random seed for reproducibility")
+    p_run_real.add_argument("--dry-run", action="store_true", help="Render prompts only, do not call API")
+    p_run_real.set_defaults(func=cmd_run_real)
+
+    # audit-run
+    p_audit = subparsers.add_parser("audit-run", help="Print manifest and reports for a run")
+    p_audit.add_argument("--run-id", required=True, help="Experiment run ID")
+    p_audit.set_defaults(func=cmd_audit_run)
+
+    # list-runs
+    p_list = subparsers.add_parser("list-runs", help="List all experiment runs")
+    p_list.set_defaults(func=cmd_list_runs)
 
     # report
     p_report = subparsers.add_parser("report", help="Generate reports from existing results")

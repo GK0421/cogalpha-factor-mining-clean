@@ -1,4 +1,4 @@
-"""OpenAI-compatible LLM provider with retries and concurrency control."""
+"""OpenAI-compatible LLM provider with retries, concurrency control, and safety features."""
 import asyncio
 import time
 from typing import Optional
@@ -48,6 +48,8 @@ class OpenAICompatibleProvider(BaseLLMProvider):
         max_tokens: int = 2048,
         timeout: int = 60,
         temperature: float = 0.7,
+        dry_run: bool = False,
+        max_calls: Optional[int] = None,
     ) -> None:
         """Initialize the provider.
 
@@ -59,6 +61,8 @@ class OpenAICompatibleProvider(BaseLLMProvider):
             max_tokens: Maximum tokens per generation (capped at 2048).
             timeout: Request timeout in seconds (capped at 60).
             temperature: Sampling temperature.
+            dry_run: If True, no actual API calls are made.
+            max_calls: If set, raises ValueError after this many API calls.
 
         Raises:
             ImportError: If the ``openai`` package is not installed.
@@ -81,6 +85,9 @@ class OpenAICompatibleProvider(BaseLLMProvider):
         self.max_tokens = min(max_tokens, 2048)
         self.timeout = min(timeout, 60)
         self.temperature = temperature
+        self._dry_run = dry_run
+        self._call_count = 0
+        self._max_calls = max_calls or float("inf")
         self._semaphore = asyncio.Semaphore(max_concurrent)
         self._client = openai.AsyncOpenAI(
             api_key=api_key,
@@ -104,6 +111,11 @@ class OpenAICompatibleProvider(BaseLLMProvider):
         timeout: int,
     ) -> str:
         """Internal generation with retry logic."""
+        self._call_count += 1
+        if self._call_count > self._max_calls:
+            raise ValueError(
+                f"Maximum number of API calls exceeded ({self._max_calls})."
+            )
         response = await self._client.chat.completions.create(
             model=self.model,
             messages=[{"role": "user", "content": prompt}],
@@ -135,7 +147,14 @@ class OpenAICompatibleProvider(BaseLLMProvider):
             AuthenticationError: On invalid API credentials.
             BadRequestError: On malformed requests.
             PermissionDeniedError: On insufficient permissions.
+            ValueError: If max_calls limit is reached (on the actual API call).
         """
+        if self._dry_run:
+            return (
+                f"[DRY-RUN] Prompt would be sent to {self.model} "
+                f"with temperature={temperature}. No actual API call made."
+            )
+
         max_tokens = min(max_tokens, 2048)
         timeout = min(timeout, 60)
 
@@ -155,6 +174,11 @@ class OpenAICompatibleProvider(BaseLLMProvider):
         timeout: int = 60,
     ) -> str:
         """Synchronous wrapper for :meth:`generate`."""
+        if self._dry_run:
+            return (
+                f"[DRY-RUN] Prompt would be sent to {self.model} "
+                f"with temperature={temperature}. No actual API call made."
+            )
         return asyncio.run(
             self.generate(
                 prompt=prompt,

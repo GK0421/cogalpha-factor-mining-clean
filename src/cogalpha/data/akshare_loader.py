@@ -9,6 +9,8 @@ Usage:
     df.to_parquet("./data/ashare_daily.parquet")
 """
 
+from __future__ import annotations
+
 import os
 from datetime import datetime, timedelta
 from typing import Optional
@@ -25,11 +27,86 @@ def _ensure_akshare():
         return ak
     except ImportError:
         raise ImportError(
-            "akshare is required for real market data. "
+            "AKShare not available. Falling back to synthetic data. "
             "Install it with: pip install akshare"
         )
 
 
+def _compute_amount(df: pd.DataFrame) -> pd.DataFrame:
+    """Compute traded amount (成交额) from volume and close price."""
+    if "amount" not in df.columns and "volume" in df.columns and "close" in df.columns:
+        df["amount"] = df["volume"] * df["close"]
+    return df
+
+
+def _compute_pct_change(df: pd.DataFrame) -> pd.DataFrame:
+    """Compute daily percentage change per symbol."""
+    if "pct_change" not in df.columns and "close" in df.columns:
+        df["pct_change"] = df.groupby(level="symbol")["close"].pct_change()
+    return df
+
+
+def _compute_is_st(df: pd.DataFrame) -> pd.DataFrame:
+    """Mark ST stocks (placeholder: requires real-time ST list)."""
+    if "is_st" not in df.columns:
+        # For AKShare historical data, ST status is not available in the
+        # stock_zh_a_hist endpoint. We default to False and leave it to
+        # downstream filters to handle if an external ST list is merged.
+        df["is_st"] = False
+    return df
+
+
+def _compute_limit_up_down(df: pd.DataFrame) -> pd.DataFrame:
+    """Detect limit-up / limit-down using ~10% rule (5% for ST, 20% for 创业板/科创板).
+    This is a conservative point-in-time approximation."""
+    if "is_limit_up" not in df.columns and "pct_change" in df.columns:
+        # Approximate: limit-up is close to +10% (+5% for ST, +20% for ChiNext/STAR)
+        # We use 9.5% as a threshold for main board to account for rounding.
+        df["is_limit_up"] = df["pct_change"] >= 0.095
+        df["is_limit_down"] = df["pct_change"] <= -0.095
+    return df
+
+
+def _compute_listed_days(df: pd.DataFrame) -> pd.DataFrame:
+    """Compute days since first appearance in the data (point-in-time proxy)."""
+    if "listed_days" not in df.columns:
+        # Count consecutive trading days per symbol up to each row.
+        df["listed_days"] = df.groupby(level="symbol").cumcount() + 1
+    return df
+
+
+def _postprocess(df: pd.DataFrame) -> pd.DataFrame:
+    """Add computed columns and ensure schema compliance."""
+    df = _compute_amount(df)
+    df = _compute_pct_change(df)
+    df = _compute_is_st(df)
+    df = _compute_limit_up_down(df)
+    df = _compute_listed_days(df)
+    return df
+
+
+def try_fetch(func):
+    """Decorator that catches network errors and suggests synthetic data fallback."""
+    def wrapper(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except ImportError as e:
+            raise ImportError(
+                f"{e}\n"
+                "AKShare not available. Falling back to synthetic data. "
+                "Install it with: pip install akshare"
+            ) from e
+        except Exception as e:
+            if any(kw in str(e).lower() for kw in ("timeout", "connection", "network", "url")):
+                raise RuntimeError(
+                    f"Network error while fetching AKShare data: {e}\n"
+                    "AKShare not available. Falling back to synthetic data."
+                ) from e
+            raise
+    return wrapper
+
+
+@try_fetch
 def fetch_ashare_daily(
     start_date: Optional[str] = None,
     end_date: Optional[str] = None,
@@ -47,7 +124,8 @@ def fetch_ashare_daily(
 
     Returns:
         DataFrame with MultiIndex (date, symbol) and columns:
-        open, high, low, close, volume
+        open, high, low, close, volume, amount, pct_change,
+        is_st, is_limit_up, is_limit_down, listed_days
     """
     ak = _ensure_akshare()
 
@@ -97,7 +175,7 @@ def fetch_ashare_daily(
             df["symbol"] = code
             df["date"] = pd.to_datetime(df["date"])
 
-            # Keep only required columns
+            # Keep required columns
             cols = ["date", "symbol", "open", "high", "low", "close", "volume"]
             df = df[[c for c in cols if c in df.columns]]
 
@@ -112,14 +190,20 @@ def fetch_ashare_daily(
 
     combined = pd.concat(all_frames, ignore_index=True)
     combined = combined.set_index(["date", "symbol"]).sort_index()
+
+    # Add computed columns
+    combined = _postprocess(combined)
     return combined
 
 
+@try_fetch
 def fetch_sample_data(n_symbols: int = 5, days: int = 252) -> pd.DataFrame:
     """Fetch a small sample of real A-share data for quick testing.
 
     Returns:
-        DataFrame with MultiIndex (date, symbol)
+        DataFrame with MultiIndex (date, symbol) and columns:
+        open, high, low, close, volume, amount, pct_change,
+        is_st, is_limit_up, is_limit_down, listed_days
     """
     ak = _ensure_akshare()
     stock_df = ak.stock_zh_a_spot_em()

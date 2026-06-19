@@ -1,0 +1,10 @@
+data:
+  source: "akshare"  # or "synthetic"
+  path: "./data/ashare_daily.parquet"
+  start_date: "20220101"
+  end_date: "20231231"
+  symbols: ["000001", "000002", "600519"]  # empty = all
+  max_symbols: 50
+  adjust: "qfq"  # none, qfq, hfq
+  sleep_seconds: 0.5
+  retry: 3
