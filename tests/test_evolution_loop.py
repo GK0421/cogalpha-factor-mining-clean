@@ -21,7 +21,7 @@ def _make_factor(factor_id, ic=0.0, rankic=0.0, similarity_group=-1,
         agent_id="a1",
         mode="test",
         raw_response="r",
-        raw_code=f"def {factor_id}(): pass",
+        raw_code=f"{factor_id}",  # Use factor_id as expression for offspring gen
         leakage_status=leakage,
         status=status,
         generation=generation,
@@ -248,3 +248,152 @@ class TestEvolutionLoopSingleGeneration:
         result = loop.run_single_generation([f])
         # The score might be 0 due to exception handling, but loop shouldn't crash
         assert isinstance(result, EvolutionResult)
+
+
+class TestEvolutionLoopOffspringIntegration:
+    """Test EvolutionLoop with offspring generation enabled."""
+
+    def test_evolution_loop_with_offspring_generation_enabled(self):
+        config = EvolutionLoopConfig(
+            enable_offspring_generation=True,
+            mutation_rate=1.0,
+            crossover_rate=0.0,
+            max_offspring_per_parent=2,
+            max_offspring_total=10,
+            parent_count=2,
+            seed=1,
+        )
+        loop = EvolutionLoop(config)
+        candidates = [
+            _make_factor("f1", ic=0.30),
+            _make_factor("f2", ic=0.20),
+            _make_factor("f3", ic=0.10),
+        ]
+        result = loop.run_single_generation(candidates)
+        assert len(result.offspring_candidates) > 0
+        assert result.offspring_diagnostics["mutation_count"] > 0
+
+    def test_evolution_loop_offspring_disabled_backward_compatible(self):
+        config = EvolutionLoopConfig(enable_offspring_generation=False)
+        loop = EvolutionLoop(config)
+        candidates = [
+            _make_factor("f1", ic=0.30),
+            _make_factor("f2", ic=0.20),
+        ]
+        result = loop.run_single_generation(candidates)
+        assert result.offspring_candidates == []
+        assert result.offspring_diagnostics == {}
+
+    def test_evolution_loop_offspring_uses_selected_parents(self):
+        config = EvolutionLoopConfig(
+            enable_offspring_generation=True,
+            mutation_rate=1.0,
+            crossover_rate=0.0,
+            max_offspring_per_parent=2,
+            max_offspring_total=10,
+            parent_count=2,
+            seed=2,
+        )
+        loop = EvolutionLoop(config)
+        candidates = [
+            _make_factor("f1", ic=0.30),
+            _make_factor("f2", ic=0.20),
+            _make_factor("f3", ic=0.10),
+        ]
+        result = loop.run_single_generation(candidates)
+        parent_ids = {p.factor_id for p in result.selected_parents}
+        for off in result.offspring_candidates:
+            off_parents = off.metadata.get("parent_ids", [])
+            assert any(pid in parent_ids for pid in off_parents)
+
+    def test_evolution_loop_offspring_has_provenance(self):
+        config = EvolutionLoopConfig(
+            enable_offspring_generation=True,
+            mutation_rate=1.0,
+            crossover_rate=0.0,
+            max_offspring_per_parent=1,
+            max_offspring_total=10,
+            parent_count=2,
+            seed=3,
+        )
+        loop = EvolutionLoop(config)
+        candidates = [
+            _make_factor("f1", ic=0.30),
+            _make_factor("f2", ic=0.20),
+        ]
+        result = loop.run_single_generation(candidates)
+        assert len(result.offspring_candidates) > 0
+        off = result.offspring_candidates[0]
+        assert "parent_ids" in off.metadata
+        assert "operator" in off.metadata
+        assert "seed" in off.metadata
+
+    def test_evolution_loop_offspring_deduplicates_within_batch(self):
+        config = EvolutionLoopConfig(
+            enable_offspring_generation=True,
+            mutation_rate=1.0,
+            crossover_rate=0.0,
+            max_offspring_per_parent=5,
+            max_offspring_total=20,
+            parent_count=2,
+            seed=4,
+        )
+        loop = EvolutionLoop(config)
+        candidates = [
+            _make_factor("f1", ic=0.30),
+            _make_factor("f2", ic=0.20),
+        ]
+        result = loop.run_single_generation(candidates)
+        # Offspring within a single batch should be deduplicated
+        fps = [o.fingerprint() for o in result.offspring_candidates]
+        assert len(fps) == len(set(fps))
+
+    def test_evolution_loop_offspring_does_not_use_test_metrics(self):
+        config = EvolutionLoopConfig(
+            enable_offspring_generation=True,
+            mutation_rate=1.0,
+            crossover_rate=0.0,
+            max_offspring_per_parent=1,
+            max_offspring_total=10,
+            parent_count=2,
+            seed=5,
+        )
+        loop = EvolutionLoop(config)
+        f1 = _make_factor("f1", ic=0.30)
+        f2 = _make_factor("f2", ic=0.20)
+        f1.test_metrics = {"ic": 0.99}
+        f2.test_metrics = {"ic": 0.99}
+        result = loop.run_single_generation([f1, f2])
+        assert len(result.offspring_candidates) > 0
+        assert "test_metrics" in result.offspring_diagnostics.get("ignored_fields", [])
+        for off in result.offspring_candidates:
+            assert "test_metrics" not in off.metadata
+
+    def test_evolution_loop_same_seed_reproducible_with_offspring(self):
+        config = EvolutionLoopConfig(
+            enable_offspring_generation=True,
+            mutation_rate=1.0,
+            crossover_rate=1.0,
+            max_offspring_per_parent=2,
+            max_offspring_total=10,
+            parent_count=2,
+            seed=42,
+        )
+        loop1 = EvolutionLoop(config)
+        loop2 = EvolutionLoop(config)
+        candidates = [
+            _make_factor("f1", ic=0.30),
+            _make_factor("f2", ic=0.20),
+        ]
+        r1 = loop1.run_single_generation(candidates)
+        r2 = loop2.run_single_generation(candidates)
+        assert len(r1.offspring_candidates) == len(r2.offspring_candidates)
+        for a, b in zip(r1.offspring_candidates, r2.offspring_candidates):
+            assert a.expression == b.expression
+
+    def test_evolution_loop_empty_candidates_with_offspring(self):
+        config = EvolutionLoopConfig(enable_offspring_generation=True, seed=1)
+        loop = EvolutionLoop(config)
+        result = loop.run_single_generation([])
+        assert result.offspring_candidates == []
+        assert result.offspring_diagnostics == {}

@@ -4,6 +4,7 @@ The EvolutionLoop wires together:
   - FactorRanker (train-only scoring)
   - ElitePool (cross-generation elite retention)
   - ParentSelector (seed-reproducible selection)
+  - OffspringGenerator (optional mutation/crossover)
 
 It NEVER reads test_metrics.  All decisions are based on train_metrics or
 rank_score only.
@@ -13,7 +14,7 @@ from __future__ import annotations
 
 import copy
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Any, Optional
 
 from cogalpha.factors.object import FactorObject
 from cogalpha.factors.ranking import FactorRanker, ScoringConfig
@@ -21,6 +22,8 @@ from cogalpha.evolution.elite_pool import ElitePool, ElitePoolConfig
 from cogalpha.evolution.parent_selector import ParentSelector, ParentSelectorConfig
 from cogalpha.evolution.generation_state import GenerationState
 from cogalpha.evolution.evolution_result import EvolutionResult
+from cogalpha.evolution.factor_genome import FactorGenome
+from cogalpha.evolution.offspring_generator import OffspringGenerator, OffspringGenerationConfig
 
 
 @dataclass
@@ -37,6 +40,21 @@ class EvolutionLoopConfig:
     scoring_config: Optional[ScoringConfig] = None
     elite_pool_config: Optional[ElitePoolConfig] = None
     parent_selector_config: Optional[ParentSelectorConfig] = None
+    # Stage 3.4: offspring generation (default disabled for backward compatibility)
+    enable_offspring_generation: bool = False
+    offspring_count: int = 10
+    mutation_rate: float = 0.7
+    crossover_rate: float = 0.3
+    max_offspring_per_parent: int = 3
+    max_offspring_total: int = 20
+    variable_pool: list[str] = None
+    constant_pool: list[float] = None
+
+    def __post_init__(self):
+        if self.variable_pool is None:
+            self.variable_pool = ["size", "lev", "roa", "growth", "turnover", "bm", "tobin_q", "momentum", "volatility"]
+        if self.constant_pool is None:
+            self.constant_pool = [-2.0, -1.0, -0.5, 0.5, 1.0, 2.0]
 
 
 class EvolutionLoop:
@@ -85,6 +103,36 @@ class EvolutionLoop:
     def _select_parents(self, candidates: list[FactorObject]) -> list[FactorObject]:
         """Select parents from candidates."""
         return self._parent_selector.select(candidates, pool_size=self.config.parent_count)
+
+    def _generate_offspring(self, parents: list[FactorObject], generation_id: int) -> tuple[list[FactorGenome], dict[str, Any]]:
+        """Generate offspring from selected parents.
+
+        Returns (offspring_genomes, diagnostics).
+        """
+        if not self.config.enable_offspring_generation:
+            return [], {}
+
+        # Convert parents to genomes, stripping test_metrics
+        parent_genomes = []
+        for p in parents:
+            g = FactorGenome.from_factor(p)
+            parent_genomes.append(g)
+
+        off_config = OffspringGenerationConfig(
+            mutation_rate=self.config.mutation_rate,
+            crossover_rate=self.config.crossover_rate,
+            max_offspring_per_parent=self.config.max_offspring_per_parent,
+            max_offspring_total=self.config.max_offspring_total,
+            variable_pool=self.config.variable_pool,
+            constant_pool=self.config.constant_pool,
+            seed=self.config.seed,
+        )
+        generator = OffspringGenerator(off_config)
+        result = generator.generate(
+            parents=parent_genomes,
+            generation_id=generation_id,
+        )
+        return result.offspring, result.diagnostics
 
     def _build_diagnostics(
         self,
@@ -162,6 +210,8 @@ class EvolutionLoop:
                 selected_parents=[],
                 generation_state=state,
                 diagnostics=self._build_diagnostics([], [], [], [], warnings, errors),
+                offspring_candidates=[],
+                offspring_diagnostics={},
             )
 
         # 3. Rank candidates
@@ -173,7 +223,10 @@ class EvolutionLoop:
         # 5. Select parents
         parents = self._select_parents(ranked)
 
-        # 6. Build generation state
+        # 6. Generate offspring (optional, default disabled)
+        offspring, offspring_diag = self._generate_offspring(parents, generation_id)
+
+        # 7. Build generation state
         state = GenerationState(
             generation_id=generation_id,
             candidate_count=len(sanitized),
@@ -186,7 +239,7 @@ class EvolutionLoop:
             errors=errors,
         )
 
-        # 7. Build diagnostics
+        # 8. Build diagnostics
         diagnostics = self._build_diagnostics(sanitized, ranked, elites, parents, warnings, errors)
 
         return EvolutionResult(
@@ -195,6 +248,8 @@ class EvolutionLoop:
             selected_parents=parents,
             generation_state=state,
             diagnostics=diagnostics,
+            offspring_candidates=offspring,
+            offspring_diagnostics=offspring_diag,
         )
 
     def run(
