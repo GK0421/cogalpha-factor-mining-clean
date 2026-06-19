@@ -7,7 +7,8 @@ Test-period metrics are never used for selection or ranking.
 from __future__ import annotations
 
 import math
-from typing import Callable, Optional
+from dataclasses import dataclass
+from typing import Optional
 
 from cogalpha.factors.object import FactorObject
 
@@ -27,6 +28,34 @@ DEFAULT_PENALTIES = {
     "missing": 0.20,
     "complexity": 0.15,
 }
+
+# Metric key aliases: canonical -> list of possible keys in train_metrics
+METRIC_ALIASES = {
+    "mean_ic": ["mean_ic", "ic"],
+    "rank_ic": ["rank_ic", "rankic"],
+    "icir": ["icir", "ic_ir"],
+    "long_short_return": ["long_short_return", "long_short"],
+    "stability": ["stability", "rankicir", "icir"],
+    "coverage": ["coverage", "cov"],
+}
+
+
+@dataclass
+class ScoringConfig:
+    """Configuration for factor scoring."""
+
+    weights: dict = None
+    penalties: dict = None
+    min_coverage: float = 0.5
+    max_missing_rate: float = 0.3
+    max_complexity_score: float = 100.0
+    score_clip: tuple = (0.0, 1.0)
+
+    def __post_init__(self):
+        if self.weights is None:
+            self.weights = dict(DEFAULT_WEIGHTS)
+        if self.penalties is None:
+            self.penalties = dict(DEFAULT_PENALTIES)
 
 
 class FactorRanker:
@@ -48,6 +77,26 @@ class FactorRanker:
         self.max_complexity_score = max_complexity_score
         self.score_clip = score_clip
 
+    @classmethod
+    def from_config(cls, config: ScoringConfig) -> "FactorRanker":
+        """Create a FactorRanker from a ScoringConfig."""
+        return cls(
+            weights=config.weights,
+            penalties=config.penalties,
+            min_coverage=config.min_coverage,
+            max_missing_rate=config.max_missing_rate,
+            max_complexity_score=config.max_complexity_score,
+            score_clip=config.score_clip,
+        )
+
+    @staticmethod
+    def _get_metric(factor: FactorObject, key: str) -> float:
+        """Read a metric from train_metrics, trying aliases."""
+        for alias in METRIC_ALIASES.get(key, [key]):
+            if alias in factor.train_metrics:
+                return factor.train_metrics[alias]
+        return 0.0
+
     def _normalize(self, value: float, ref_values: list[float]) -> float:
         """Min-max normalize a value against a reference distribution."""
         if not ref_values or math.isnan(value):
@@ -60,22 +109,13 @@ class FactorRanker:
 
     def _compute_component_scores(self, factors: list[FactorObject]) -> dict[str, list[float]]:
         """Extract and normalize raw metrics across factors."""
-        mean_ic = [f.train_metrics.get("ic", 0.0) for f in factors]
-        rank_ic = [f.train_metrics.get("rankic", 0.0) for f in factors]
-        icir = [f.train_metrics.get("icir", 0.0) for f in factors]
-        long_short = [f.train_metrics.get("long_short_return", 0.0) for f in factors]
-
-        # Stability = consistency of IC over time (use rankicir as proxy if available)
-        stability = [f.train_metrics.get("rankicir", 0.0) for f in factors]
-        coverage = [f.train_metrics.get("coverage", 1.0) for f in factors]
-
         return {
-            "mean_ic": mean_ic,
-            "rank_ic": rank_ic,
-            "icir": icir,
-            "long_short_return": long_short,
-            "stability": stability,
-            "coverage": coverage,
+            "mean_ic": [self._get_metric(f, "mean_ic") for f in factors],
+            "rank_ic": [self._get_metric(f, "rank_ic") for f in factors],
+            "icir": [self._get_metric(f, "icir") for f in factors],
+            "long_short_return": [self._get_metric(f, "long_short_return") for f in factors],
+            "stability": [self._get_metric(f, "stability") for f in factors],
+            "coverage": [self._get_metric(f, "coverage") for f in factors],
         }
 
     def compute_score(self, factor: FactorObject, ref_factors: Optional[list[FactorObject]] = None) -> float:
@@ -87,7 +127,7 @@ class FactorRanker:
         if factor.leakage_status in ("failed", "suspected"):
             return 0.0
 
-        coverage = factor.train_metrics.get("coverage", 1.0)
+        coverage = self._get_metric(factor, "coverage")
         if coverage < self.min_coverage:
             return 0.0
 
@@ -104,7 +144,7 @@ class FactorRanker:
 
         score = 0.0
         for key, weight in self.weights.items():
-            raw = factor.train_metrics.get(key, 0.0)
+            raw = self._get_metric(factor, key)
             if key == "coverage":
                 norm = raw  # already 0-1
             else:
@@ -137,6 +177,24 @@ class FactorRanker:
         """Return top k factors by rank_score."""
         ranked = self.rank(factors)
         return ranked[:k]
+
+
+def score_factor(factor: FactorObject, config: Optional[ScoringConfig] = None) -> float:
+    """Convenience function: score a single factor.
+
+    Uses train_metrics only. Never reads test_metrics.
+    """
+    ranker = FactorRanker.from_config(config) if config else FactorRanker()
+    return ranker.compute_score(factor)
+
+
+def rank_factors(factors: list[FactorObject], config: Optional[ScoringConfig] = None) -> list[FactorObject]:
+    """Convenience function: rank a list of factors.
+
+    Uses train_metrics only. Never reads test_metrics.
+    """
+    ranker = FactorRanker.from_config(config) if config else FactorRanker()
+    return ranker.rank(factors)
 
 
 def compute_rank_scores(factors: list[FactorObject], **kwargs) -> list[FactorObject]:
