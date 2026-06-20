@@ -99,7 +99,31 @@ Target was >= 603 passed. **Achieved: 635 passed.**
 - [x] Security scans clean
 - [x] Code compiles without errors
 
-## Next Steps
+## Repository Hygiene Review
 
-1. Merge `feature/stage6-paper-reporting` into `main` after review.
-2. Tag release if this is the final stage.
+| Check | Result |
+|-------|--------|
+| Real API Key found | **No** |
+| `.env` or `config.yaml` tracked | **No** |
+| `data/` tracked beyond `.gitkeep` | **No** (only `data/.gitkeep`) |
+| `outputs/` tracked | **No** |
+| `results/` tracked beyond `.gitkeep` | **No** (only `results/.gitkeep`) |
+| `logs/` tracked | **No** |
+| `cache/` tracked | **No** |
+| `tmp/`/`temp/`/`runs/`/`artifacts/` tracked | **No** |
+| `__pycache__/` tracked | **No** |
+| `.pytest_cache/` tracked | **No** |
+| `.mypy_cache/` tracked | **No** |
+| `.ruff_cache/` tracked | **No** |
+| `.ipynb_checkpoints/` tracked | **No** |
+| `.DS_Store`/`Thumbs.db` tracked | **No** |
+| `*.pyc`/`*.pyo` tracked | **No** |
+| `*.tmp`/`*.temp`/`*.bak`/`*.backup`/`*.old` tracked | **No** |
+| `*.log`/`*.trace` tracked | **No** |
+| `*.pickle`/`*.pkl` tracked | **No** |
+| `*.parquet`/`*.h5`/`*.hdf5`/`*.feather` tracked | **No** |
+| Draft/duplicate reports (`*_old`, `*_tmp`, `*_draft`, `*_backup`) | **No** |
+| `.gitignore` updated | **Yes** (strengthened with all required patterns) |
+| Final `git status --short` | **Clean** (only `.gitignore` modified) |
+
+**All checks passed. Repository is clean and safe to push.**

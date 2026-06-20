@@ -39,3 +39,45 @@ outputs/*
 # OS
 .DS_Store
 Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.log
+*.trace
+*.cache
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Type check / lint caches
+.mypy_cache/
+.ruff_cache/
+
+# Additional directories
+cache/
+tmp/
+temp/
+runs/
+artifacts/
+
+# Additional data formats (anywhere in repo)
+*.parquet
+*.h5
+*.hdf5
+*.feather
+*.pickle
+*.pkl
+*.csv.tmp
+*.json.tmp
+
+# Additional secrets / credentials
+.env.*
+config.local.yaml
+secrets.yaml
+credentials.json
+token.txt
+api_key.txt
