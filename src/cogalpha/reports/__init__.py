@@ -1,1 +1,1 @@
-"""Reports package."""
+"""Report generators for evaluation results."""

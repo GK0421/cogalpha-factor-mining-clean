@@ -1,1 +1,1 @@
-"""Data utilities for CogAlpha."""
+"""Data layer for A-share panel management."""
