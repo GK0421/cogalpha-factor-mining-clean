@@ -20,6 +20,7 @@ data/*.csv
 data/*.pkl
 results/*
 logs/*
+outputs/*
 !data/.gitkeep
 !results/.gitkeep
 !results/final_factor_library/.gitkeep

@@ -1,0 +1,12 @@
+[
+  {"factor_id": "f1", "expression": "rank(roa)"},
+  {"factor_id": "f2", "expression": "zscore(size)"},
+  {"factor_id": "f3", "expression": "roa / lev"},
+  {"factor_id": "f4", "expression": "growth - turnover"},
+  {"factor_id": "f5", "expression": "bm + momentum"},
+  {"factor_id": "f6", "expression": "rank(size) * zscore(lev)"},
+  {"factor_id": "f7", "expression": "tobin_q - volatility"},
+  {"factor_id": "f8", "expression": "roa * growth"},
+  {"factor_id": "f9", "expression": "rank(bm) + zscore(momentum)"},
+  {"factor_id": "f10", "expression": "lev / turnover"}
+]
