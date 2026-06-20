@@ -1,1 +1,1 @@
-"""CLI package for CogAlpha."""
+"""CLI commands for factor mining operations."""
