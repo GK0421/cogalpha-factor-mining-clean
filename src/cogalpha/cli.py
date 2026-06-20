@@ -260,6 +260,9 @@ def cmd_report(args):
     print("Done.")
 
 
+from cogalpha.cli.paper_report import main as paper_report_main
+
+
 def main():
     parser = argparse.ArgumentParser(prog="cogalpha", description="CogAlpha factor mining CLI")
     subparsers = parser.add_subparsers(dest="command")
@@ -304,6 +307,15 @@ def main():
     # report
     p_report = subparsers.add_parser("report", help="Generate reports from existing results")
     p_report.set_defaults(func=cmd_report)
+
+    # paper-report
+    p_paper = subparsers.add_parser("paper-report", help="Generate paper-grade reproducibility report")
+    p_paper.add_argument("--config", type=str, default="", help="Path to config YAML")
+    p_paper.add_argument("--run-id", type=str, default="paper_report_default", help="Run ID")
+    p_paper.add_argument("--sample", action="store_true", help="Use sample mode with synthetic data")
+    p_paper.add_argument("--output-root", type=str, default="outputs/paper_reporting", help="Output root directory")
+    p_paper.add_argument("--dry-run", action="store_true", help="Print config and exit without generating")
+    p_paper.set_defaults(func=paper_report_main.run_from_args)
 
     args = parser.parse_args()
     if not args.command:
