@@ -104,6 +104,14 @@ class Config(BaseModel):
     agent_config: AgentConfig = Field(default_factory=AgentConfig)
     paths: PathsConfig = Field(default_factory=PathsConfig)
     logging: LoggingConfig = Field(default_factory=LoggingConfig)
+    # Optional RC sections (default to empty dicts for backwards compatibility)
+    project: dict = Field(default_factory=dict)
+    runtime: dict = Field(default_factory=dict)
+    evaluation: dict = Field(default_factory=dict)
+    holdout: dict = Field(default_factory=dict)
+    reporting: dict = Field(default_factory=dict)
+
+    model_config = {"extra": "ignore"}
 
     def _redact(self, obj: Any) -> Any:
         if isinstance(obj, dict):

@@ -1,0 +1,33 @@
+project:
+  name: "CogAlpha"
+  version: "0.7.0-rc1"
+  claim_level: "engineering_validation_only"
+
+pipeline:
+  stages:
+    - mvp
+    - real_data_llm_control
+    - train_only_evolution
+    - real_train_evaluator
+    - independent_holdout_audit
+    - paper_reporting
+
+inputs:
+  sample_factor_library: "sample_data/evolution/sample_candidates.json"
+  synthetic_data: true
+
+outputs:
+  root: "outputs/release_candidate"
+
+security:
+  forbid_api_keys: true
+  forbid_real_data_commit: true
+  forbid_outputs_commit: true
+  forbid_holdout_feedback: true
+  forbid_investment_advice: true
+  forbid_alpha_claims: true
+
+runtime:
+  provider: "mock"
+  allow_real_deepseek: false
+  allow_network: false

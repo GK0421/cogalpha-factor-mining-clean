@@ -53,6 +53,11 @@ Thumbs.db
 # Notebooks
 .ipynb_checkpoints/
 
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
 # Type check / lint caches
 .mypy_cache/
 .ruff_cache/
