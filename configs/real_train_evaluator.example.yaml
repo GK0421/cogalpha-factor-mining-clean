@@ -1,0 +1,27 @@
+data:
+  path: "data/ashare_daily.parquet"
+  source: "akshare"
+  adjust: "qfq"
+  train_start: "2011-01-01"
+  train_end: "2019-12-31"
+  test_start: "2020-01-01"
+  test_end: "2025-12-31"
+
+evaluation:
+  forward_horizon: 5
+  min_cross_section_size: 30
+  quantile_count: 5
+  winsorize:
+    enabled: true
+    lower: 0.01
+    upper: 0.99
+  neutralization:
+    enabled: false
+    controls: []
+
+output:
+  root: "outputs/train_evaluation"
+
+security:
+  forbid_holdout_access: true
+  forbid_test_metrics: true

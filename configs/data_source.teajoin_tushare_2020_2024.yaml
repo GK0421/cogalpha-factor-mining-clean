@@ -1,0 +1,48 @@
+run:
+  id: "teajoin_full_2020_2024_20260621_1142"
+  data_source: "tushare_compatible_proxy"
+  provider: "teajoin"
+  sdk: "tushare"
+  http_url: "https://teajoin.com"
+
+data:
+  source: "teajoin_tushare"
+  daily_raw: "./data_teajoin_tushare/processed/ashare_daily_raw_2020_2024.parquet"
+  daily_basic: "./data_teajoin_tushare/processed/ashare_daily_basic_2020_2024.parquet"
+  panel: "./data_teajoin_tushare/processed/ashare_panel_teajoin_tushare_2020_2024.parquet"
+  qfq: "./data_teajoin_tushare/processed/ashare_daily_qfq_2020_2024.parquet"
+  date_range:
+    start: "20200101"
+    end: "20241231"
+  train_period:
+    start: "2020-01-01"
+    end: "2023-12-31"
+  holdout_period:
+    start: "2024-01-01"
+    end: "2024-12-31"
+
+llm:
+  provider: "deepseek"
+  model: "deepseek-chat"
+  api_key_env: "DEEPSEEK_API_KEY"
+  max_tokens: 2048
+  temperature: 0.7
+
+evolution:
+  max_prompts: 20
+  max_factors_per_prompt: 3
+  batch_size: 1
+  composite_score_threshold: 0.15
+  min_coverage: 0.8
+  min_valid_dates: 200
+  target_column: "pct_chg"
+  horizon_days: 1
+
+paths:
+  run_dir: "./runs/teajoin_full_2020_2024_20260621_1142"
+  checkpoints: "./runs/teajoin_full_2020_2024_20260621_1142/checkpoints"
+  queues: "./runs/teajoin_full_2020_2024_20260621_1142/queues"
+  logs: "./runs/teajoin_full_2020_2024_20260621_1142/logs"
+  factors: "./runs/teajoin_full_2020_2024_20260621_1142/factors"
+  evaluations: "./runs/teajoin_full_2020_2024_20260621_1142/evaluations"
+  holdout: "./runs/teajoin_full_2020_2024_20260621_1142/holdout"

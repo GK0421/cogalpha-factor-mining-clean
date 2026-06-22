@@ -1,0 +1,18 @@
+data:
+  holdout_start: "2020-01-01"
+  holdout_end: "2020-12-31"
+
+contract:
+  train_start: "2011-01-01"
+  train_end: "2019-12-31"
+  holdout_start: "2020-01-01"
+  holdout_end: "2020-12-31"
+  factor_library_hash: ""
+  no_feedback: true
+
+output:
+  root: "outputs/holdout_audit"
+
+security:
+  forbid_feedback: true
+  forbid_holdout_to_evolution: true
