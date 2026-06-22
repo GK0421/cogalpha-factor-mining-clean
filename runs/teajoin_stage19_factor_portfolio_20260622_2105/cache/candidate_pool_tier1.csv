@@ -1,0 +1,8 @@
+factor,factor_name,family,oos_rankic,oos_sharpe,composite_score,tier,pool_name
+fac_s17_024,reversal_max_2d,reversal,0.0161976025147226,1.9594104855927088,0.4117955265771206,strict_only,Tier1_StrictOnly
+fac_s17_049,dollar_volume_5d,dollar_volume,0.0550266273803608,3.0440121275816554,0.8602283794795261,strict_only,Tier1_StrictOnly
+fac_s17_059,volume_ratio_60d,volume_ratio,0.0530468231805698,2.6195458431565206,0.7351187055007273,strict_only,Tier1_StrictOnly
+fac_s17_081,pe_trend_10d,value,0.0317940652093339,1.1782425945071613,0.4571118752041253,strict_only,Tier1_StrictOnly
+fac_s17_091,volatility_skew_20d,volatility,0.0271799655247162,1.460617064261996,0.5183726747846932,strict_only,Tier1_StrictOnly
+fac_s17_130,volume_price_correlation_10d,other,0.0442583046465176,1.8439287071458128,0.6513348335874466,strict_only,Tier1_StrictOnly
+fac_s17_136,volume_weighted_price_momentum_20d,momentum,0.0243124505443541,1.7906049883601745,0.4812000496570247,strict_only,Tier1_StrictOnly

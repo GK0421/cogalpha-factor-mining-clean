@@ -1,0 +1,167 @@
+[2026-06-22 22:11:38] ============================================================
+[2026-06-22 22:11:38] STAGE19-A1 START
+[2026-06-22 22:11:38] ============================================================
+[2026-06-22 22:11:38] ============================================================
+[2026-06-22 22:11:38] STAGE19-A1: Building Candidate Pool
+[2026-06-22 22:11:38] ============================================================
+[2026-06-22 22:11:38] Tier 1 (Strict Only): 7 factors
+[2026-06-22 22:11:38]   fac_s17_024: reversal_max_2d | reversal | OOS RankIC=0.0162
+[2026-06-22 22:11:38]   fac_s17_049: dollar_volume_5d | dollar_volume | OOS RankIC=0.0550
+[2026-06-22 22:11:38]   fac_s17_059: volume_ratio_60d | volume_ratio | OOS RankIC=0.0530
+[2026-06-22 22:11:38]   fac_s17_081: pe_trend_10d | value | OOS RankIC=0.0318
+[2026-06-22 22:11:38]   fac_s17_091: volatility_skew_20d | volatility | OOS RankIC=0.0272
+[2026-06-22 22:11:38]   fac_s17_130: volume_price_correlation_10d | other | OOS RankIC=0.0443
+[2026-06-22 22:11:38]   fac_s17_136: volume_weighted_price_momentum_20d | momentum | OOS RankIC=0.0243
+[2026-06-22 22:11:38] Tier 2 (Strict + Top 10 Candidate): 17 factors
+[2026-06-22 22:11:38] Tier 3 (Broad 37): 37 factors
+[2026-06-22 22:11:38] 
+Family Distribution (Tier 3):
+[2026-06-22 22:11:38]   other: 9
+[2026-06-22 22:11:38]   value: 8
+[2026-06-22 22:11:38]   volume_ratio: 4
+[2026-06-22 22:11:38]   reversal: 3
+[2026-06-22 22:11:38]   dollar_volume: 3
+[2026-06-22 22:11:38]   turnover: 3
+[2026-06-22 22:11:38]   volatility: 2
+[2026-06-22 22:11:38]   volatility_range: 2
+[2026-06-22 22:11:38]   adx: 2
+[2026-06-22 22:11:38]   momentum: 1
+[2026-06-22 22:11:38] 
+Candidate pools saved to cache/
+[2026-06-22 22:11:38] ============================================================
+[2026-06-22 22:11:38] STAGE19-A1: Computing IC Correlation Matrix
+[2026-06-22 22:11:38] ============================================================
+[2026-06-22 22:11:38] IC data: 60 months x 37 factors
+[2026-06-22 22:11:38] IC correlation matrix saved (37x37)
+[2026-06-22 22:11:39] 
+High IC correlation pairs (|r| > 0.5): 216
+[2026-06-22 22:11:39]   fac_s17_117 <-> fac_s17_139: 1.000
+[2026-06-22 22:11:39]   fac_s17_047 <-> fac_s17_150: 0.988
+[2026-06-22 22:11:39]   fac_s17_051 <-> fac_s17_128: 0.979
+[2026-06-22 22:11:39]   fac_s17_042 <-> fac_s17_044: 0.971
+[2026-06-22 22:11:39]   fac_s17_024 <-> fac_s17_026: 0.968
+[2026-06-22 22:11:39]   fac_s17_068 <-> fac_s17_129: -0.962
+[2026-06-22 22:11:39]   fac_s17_047 <-> fac_s17_051: 0.961
+[2026-06-22 22:11:39]   fac_s17_049 <-> fac_s17_053: 0.951
+[2026-06-22 22:11:39]   fac_s17_026 <-> fac_s17_028: 0.940
+[2026-06-22 22:11:39]   fac_s17_051 <-> fac_s17_150: 0.938
+[2026-06-22 22:11:39]   fac_s17_050 <-> fac_s17_054: 0.936
+[2026-06-22 22:11:39]   fac_s17_028 <-> fac_s17_068: 0.933
+[2026-06-22 22:11:39]   fac_s17_047 <-> fac_s17_128: 0.925
+[2026-06-22 22:11:39]   fac_s17_059 <-> fac_s17_128: 0.923
+[2026-06-22 22:11:39]   fac_s17_082 <-> fac_s17_148: 0.916
+[2026-06-22 22:11:39] ============================================================
+[2026-06-22 22:11:39] STAGE19-A1: Computing Spearman Cross-Sectional Correlation
+[2026-06-22 22:11:39] ============================================================
+[2026-06-22 22:11:39] Factors with parquet columns: 31
+[2026-06-22 22:11:39] Factors missing from parquet: 6
+[2026-06-22 22:11:39]   Missing: fac_s17_047, fac_s17_051, fac_s17_116, fac_s17_128, fac_s17_139, fac_s17_143
+[2026-06-22 22:11:39] Reading parquet columns: 33 columns
+[2026-06-22 22:11:39] Processing 200 dates for Spearman correlation
+[2026-06-22 22:12:52] Spearman correlation matrix saved (avg over 200 dates)
+[2026-06-22 22:12:52] High Spearman correlation pairs (|r| > 0.5): 30
+[2026-06-22 22:12:52]   fac_s17_053 <-> fac_s17_049: 0.979
+[2026-06-22 22:12:52]   fac_s17_054 <-> fac_s17_050: 0.973
+[2026-06-22 22:12:52]   fac_s17_026 <-> fac_s17_024: 0.943
+[2026-06-22 22:12:52]   fac_s17_115 <-> fac_s17_114: 0.907
+[2026-06-22 22:12:52]   fac_s17_148 <-> fac_s17_082: 0.906
+[2026-06-22 22:12:52]   fac_s17_028 <-> fac_s17_026: 0.902
+[2026-06-22 22:12:52]   fac_s17_044 <-> fac_s17_042: 0.874
+[2026-06-22 22:12:52]   fac_s17_061 <-> fac_s17_053: 0.873
+[2026-06-22 22:12:52]   fac_s17_061 <-> fac_s17_049: 0.854
+[2026-06-22 22:12:52]   fac_s17_028 <-> fac_s17_024: 0.831
+[2026-06-22 22:12:52] ============================================================
+[2026-06-22 22:12:52] STAGE19-A1: Clustering and Family Deduplication
+[2026-06-22 22:12:52] ============================================================
+[2026-06-22 22:12:52] Target: 12 core factors, max 5 per family
+[2026-06-22 22:12:52] Strict elite factors: 7
+[2026-06-22 22:12:52]   Family 'adx': 2 factors -> selected 2
+[2026-06-22 22:12:52]   Family 'dollar_volume': 3 factors -> selected 1
+[2026-06-22 22:12:52]   Family 'momentum': 1 factors -> selected 1
+[2026-06-22 22:12:52]   Family 'other': 9 factors -> selected 5
+[2026-06-22 22:12:52]   Family 'reversal': 3 factors -> selected 1
+[2026-06-22 22:12:52]   Family 'turnover': 3 factors -> selected 2
+[2026-06-22 22:12:52]   Family 'value': 8 factors -> selected 2
+[2026-06-22 22:12:52]   Family 'volatility': 2 factors -> selected 2
+[2026-06-22 22:12:52]   Family 'volatility_range': 2 factors -> selected 1
+[2026-06-22 22:12:52]   Family 'volume_ratio': 4 factors -> selected 1
+[2026-06-22 22:12:52] 
+Global pruning: 18 -> 12
+[2026-06-22 22:12:52] 
+Core factors selected: 12
+[2026-06-22 22:12:52]   fac_s17_049: dollar_volume_5d | dollar_volume | strict_only | OOS RankIC=0.0550
+[2026-06-22 22:12:52]   fac_s17_136: volume_weighted_price_momentum_20d | momentum | strict_only | OOS RankIC=0.0243
+[2026-06-22 22:12:52]   fac_s17_116: volume_turnover_ratio | other | candidate | OOS RankIC=0.0548
+[2026-06-22 22:12:52]   fac_s17_130: volume_price_correlation_10d | other | strict_only | OOS RankIC=0.0443
+[2026-06-22 22:12:52]   fac_s17_084: price_volume_divergence | other | candidate | OOS RankIC=0.0295
+[2026-06-22 22:12:52]   fac_s17_024: reversal_max_2d | reversal | strict_only | OOS RankIC=0.0162
+[2026-06-22 22:12:52]   fac_s17_050: turnover_5d | turnover | candidate | OOS RankIC=0.0486
+[2026-06-22 22:12:52]   fac_s17_118: book_to_market | value | candidate | OOS RankIC=0.0430
+[2026-06-22 22:12:52]   fac_s17_081: pe_trend_10d | value | strict_only | OOS RankIC=0.0318
+[2026-06-22 22:12:52]   fac_s17_091: volatility_skew_20d | volatility | strict_only | OOS RankIC=0.0272
+[2026-06-22 22:12:52]   fac_s17_042: volatility_range_30d | volatility_range | candidate | OOS RankIC=0.0539
+[2026-06-22 22:12:52]   fac_s17_059: volume_ratio_60d | volume_ratio | strict_only | OOS RankIC=0.0530
+[2026-06-22 22:12:52] ============================================================
+[2026-06-22 22:12:52] STAGE19-A1 COMPLETE
+[2026-06-22 22:12:52] ============================================================
+[2026-06-22 22:12:52] Core factors selected: 12
+[2026-06-22 22:12:52] Output files in: D:\workspace\cogalpha-factor-mining-clean\runs\teajoin_stage19_factor_portfolio_20260622_2105\cache
+[2026-06-22 22:12:52] ============================================================
+[2026-06-22 22:12:52] STAGE19-A2: Portfolio Construction
+[2026-06-22 22:12:52] ============================================================
+[2026-06-22 22:12:52] Loading core factor values...
+[2026-06-22 22:12:53] Computing missing factors from panel: {'fac_s17_116'}
+[2026-06-22 22:12:58] Core factor values: 5753706 rows x 12 factors
+[2026-06-22 22:12:58] Computing factor long-short returns...
+[2026-06-22 22:13:35] ============================================================
+[2026-06-22 22:13:35] STAGE19-A2: Building 10 Combined Portfolios
+[2026-06-22 22:13:35] ============================================================
+[2026-06-22 22:13:35] Common dates: 1173
+[2026-06-22 22:13:35] Return matrix: (1173, 12)
+[2026-06-22 22:13:35] IS period: 697 days (2020-02-20 to 2022-12-30)
+[2026-06-22 22:13:35] OOS period: 476 days (2023-01-03 to 2024-12-24)
+[2026-06-22 22:13:35] 
+P01_EqualWeight_LS:
+[2026-06-22 22:13:35]   IS: AnnRet=-6.74%, AnnVol=4.92%, Sharpe=-1.37, MaxDD=-18.59%
+[2026-06-22 22:13:35]   OOS: AnnRet=-5.02%, AnnVol=6.39%, Sharpe=-0.79, MaxDD=-14.02%
+[2026-06-22 22:13:35] 
+P02_ICWeight_LS:
+[2026-06-22 22:13:35]   IS: AnnRet=-13.09%, AnnVol=5.65%, Sharpe=-2.32, MaxDD=-31.71%
+[2026-06-22 22:13:35]   OOS: AnnRet=-8.02%, AnnVol=6.27%, Sharpe=-1.28, MaxDD=-18.78%
+[2026-06-22 22:13:35] 
+P03_InvVolWeight_LS:
+[2026-06-22 22:13:35]   IS: AnnRet=-7.52%, AnnVol=4.38%, Sharpe=-1.72, MaxDD=-20.09%
+[2026-06-22 22:13:35]   OOS: AnnRet=-7.58%, AnnVol=6.83%, Sharpe=-1.11, MaxDD=-16.50%
+[2026-06-22 22:13:35] 
+P04_RiskParity_LS:
+[2026-06-22 22:13:35]   IS: AnnRet=-7.52%, AnnVol=4.38%, Sharpe=-1.72, MaxDD=-20.09%
+[2026-06-22 22:13:35]   OOS: AnnRet=-7.58%, AnnVol=6.83%, Sharpe=-1.11, MaxDD=-16.50%
+[2026-06-22 22:13:35] 
+P05_EqualWeight_LongOnly:
+[2026-06-22 22:13:35]   IS: AnnRet=-6.74%, AnnVol=4.92%, Sharpe=-1.37, MaxDD=-18.59%
+[2026-06-22 22:13:35]   OOS: AnnRet=-5.02%, AnnVol=6.39%, Sharpe=-0.79, MaxDD=-14.02%
+[2026-06-22 22:13:35] 
+P06_ICWeight_LongOnly:
+[2026-06-22 22:13:35]   IS: AnnRet=-13.09%, AnnVol=5.65%, Sharpe=-2.32, MaxDD=-31.71%
+[2026-06-22 22:13:35]   OOS: AnnRet=-8.02%, AnnVol=6.27%, Sharpe=-1.28, MaxDD=-18.78%
+[2026-06-22 22:13:35] 
+P07_InvVolWeight_LongOnly:
+[2026-06-22 22:13:35]   IS: AnnRet=-7.52%, AnnVol=4.38%, Sharpe=-1.72, MaxDD=-20.09%
+[2026-06-22 22:13:35]   OOS: AnnRet=-7.58%, AnnVol=6.83%, Sharpe=-1.11, MaxDD=-16.50%
+[2026-06-22 22:13:35] 
+P08_RiskParity_LongOnly:
+[2026-06-22 22:13:35]   IS: AnnRet=-7.52%, AnnVol=4.38%, Sharpe=-1.72, MaxDD=-20.09%
+[2026-06-22 22:13:35]   OOS: AnnRet=-7.58%, AnnVol=6.83%, Sharpe=-1.11, MaxDD=-16.50%
+[2026-06-22 22:13:35] 
+P09_Top5_EqualWeight:
+[2026-06-22 22:13:35]   IS: AnnRet=29.27%, AnnVol=9.75%, Sharpe=3.00, MaxDD=-5.39%
+[2026-06-22 22:13:35]   OOS: AnnRet=32.79%, AnnVol=9.33%, Sharpe=3.51, MaxDD=-6.39%
+[2026-06-22 22:13:35] 
+P10_Top5_ICWeight:
+[2026-06-22 22:13:35]   IS: AnnRet=22.88%, AnnVol=10.92%, Sharpe=2.09, MaxDD=-7.11%
+[2026-06-22 22:13:35]   OOS: AnnRet=28.05%, AnnVol=9.29%, Sharpe=3.02, MaxDD=-7.27%
+[2026-06-22 22:13:35] 
+Portfolio results saved to D:\workspace\cogalpha-factor-mining-clean\runs\teajoin_stage19_factor_portfolio_20260622_2105\cache
+[2026-06-22 22:13:35] ============================================================
+[2026-06-22 22:13:35] STAGE19-A2 COMPLETE
+[2026-06-22 22:13:35] ============================================================

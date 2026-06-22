@@ -43,3 +43,17 @@ reports/*
 !reports/public/*.md
 !reports/public/*.csv
 !reports/public/*.json
+
+# Additional secrets / credentials
+.env.*
+config.local.yaml
+secrets.yaml
+credentials.json
+token.txt
+api_key.txt
+
+# Local scripts directory (never commit)
+scripts_local/
+
+# Local config files (never commit)
+configs/*.local.yaml
