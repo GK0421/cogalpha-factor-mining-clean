@@ -1,0 +1,23 @@
+api:
+  provider: "deepseek"
+  deepseek:
+    api_key: "${DEEPSEEK_API_KEY}"
+    base_url: "https://api.deepseek.com/v1"
+    model: "deepseek-chat"
+    max_calls: 10
+    max_tokens_per_call: 1500
+    timeout: 60
+    temperature: 0.7
+data:
+  source: "akshare"
+  path: "./data/ashare_daily_full.parquet"
+  train_start: "2018-01-01"
+  train_end: "2022-12-31"
+  test_start: "2023-01-01"
+  test_end: "2024-12-31"
+evolution:
+  initial_population_size: 8
+experiments:
+  random_seed: 42
+  cache_dir: "./results/cache/"
+  output_dir: "./results/experiments/"

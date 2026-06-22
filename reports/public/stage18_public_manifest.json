@@ -1,0 +1,42 @@
+{
+  "project_name": "cogalpha-factor-mining-clean",
+  "stage": "Stage18 (public export)",
+  "description": "A-share factor mining and OOS validation framework",
+  "python_version": "3.12.13",
+  "sample_periods": {
+    "full": {
+      "start": "2020-01-01",
+      "end": "2024-12-31"
+    },
+    "is": {
+      "start": "2020-01-01",
+      "end": "2022-12-31"
+    },
+    "oos": {
+      "start": "2023-01-01",
+      "end": "2024-12-31"
+    }
+  },
+  "total_factors": 107,
+  "successful_factors": 105,
+  "failed_factors": 2,
+  "strict_elite_count": 7,
+  "candidate_elite_count": 30,
+  "rejected_count": 70,
+  "anomaly_count": 1,
+  "random_seed": 20260622,
+  "low_memory_mode": true,
+  "checkpoint_resume": true,
+  "data_requirements": {
+    "format": "parquet or CSV with columns: symbol, trade_date, open, high, low, close, pre_close, pct_chg, vol, amount, basic_turnover_rate, basic_pe, basic_pb, basic_total_mv, basic_circ_mv",
+    "period": "2020-01-01 to 2024-12-31",
+    "frequency": "daily",
+    "market": "A-share (China)"
+  },
+  "data_disclaimer": "Original market data is NOT included in this repository.",
+  "research_disclaimer": "This is a research project for educational purposes only. It does NOT constitute investment advice.",
+  "recommend_stage19": true,
+  "stage19_route": "Stage19-A: portfolio construction, factor decorrelation, weight optimization, OOS backtest",
+  "github_safe": true,
+  "generated_at": "2026-06-22T20:23:20.314985"
+}

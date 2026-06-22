@@ -52,9 +52,9 @@ class TestHoldoutCLI:
         lib_path = self._make_library_file(tmp_path)
         out_dir = tmp_path / "output"
         monkeypatch.setattr(sys, "argv", [
-            "holdout", "--factor-library", str(lib_path), "--output", str(out_dir)
+            "holdout", "--factor-library", str(lib_path), "--synthetic", "--output", str(out_dir)
         ])
-        # Should fall back to synthetic
+        # Use --synthetic flag to avoid real data dependency
         assert main() == 0
 
     def test_cli_outputs_run_id(self, tmp_path, monkeypatch, capsys):

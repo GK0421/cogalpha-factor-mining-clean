@@ -185,6 +185,52 @@ def cmd_run_mvp(args):
     print(f"Reports saved to {output_dir}")
 
 
+def cmd_run_evolution(args):
+    """Run train-only evolution pipeline.
+
+    This is a dedicated entry point for the evolution loop that:
+    1. Loads real data
+    2. Generates factor candidates via LLM
+    3. Runs quality + leakage checks
+    4. Evaluates on train period only
+    5. Outputs factor library and manifest
+    """
+    from dotenv import load_dotenv
+    load_dotenv()
+    from cogalpha.experiments.runner import ExperimentRunner
+    from cogalpha.config import load_config
+
+    config = load_config(args.config)
+    runner = ExperimentRunner(config)
+    if args.seed is not None:
+        runner.set_seed(args.seed)
+    result = runner.run(run_id=getattr(args, 'run_id', None), dry_run=args.dry_run)
+    print(f"Evolution run completed: {result['run_id']}")
+    if result.get('dry_run'):
+        print("Dry run mode — no API calls were made.")
+    return 0
+
+
+def cmd_holdout(args):
+    """Run independent holdout audit (no feedback)."""
+    from cogalpha.cli.holdout import main as holdout_main
+    import sys
+    # Reconstruct argv for holdout_main
+    argv = ["holdout"]
+    if args.config:
+        argv.extend(["--config", args.config])
+    if args.factor_library:
+        argv.extend(["--factor-library", args.factor_library])
+    if args.synthetic:
+        argv.append("--synthetic")
+    if args.dry_run:
+        argv.append("--dry-run")
+    if args.output:
+        argv.extend(["--output", args.output])
+    sys.argv = argv
+    return holdout_main()
+
+
 def cmd_run_real(args):
     """Run the full pipeline with real data and a real LLM provider."""
     config = load_config(args.config)
@@ -331,6 +377,23 @@ def main():
     p_rc_manifest.add_argument("--rc-tag", type=str, default=None, help="RC tag (e.g., rc-0.7.0)")
     p_rc_manifest.add_argument("--output", type=str, default="outputs/rc_manifest")
     p_rc_manifest.set_defaults(func=cmd_rc_manifest)
+
+    # holdout
+    p_holdout = subparsers.add_parser("holdout", help="Run independent holdout audit (no feedback)")
+    p_holdout.add_argument("--config", type=str, default="configs/holdout_audit.example.yaml")
+    p_holdout.add_argument("--factor-library", type=str, default="sample_data/evolution/sample_candidates.json")
+    p_holdout.add_argument("--synthetic", action="store_true", help="Use synthetic panel data")
+    p_holdout.add_argument("--dry-run", action="store_true", help="Check contract and library only")
+    p_holdout.add_argument("--output", type=str, default="outputs/holdout_audit")
+    p_holdout.set_defaults(func=cmd_holdout)
+
+    # run-evolution
+    p_evolve = subparsers.add_parser("run-evolution", help="Run train-only evolution pipeline")
+    p_evolve.add_argument("--config", required=True, help="Path to config YAML")
+    p_evolve.add_argument("--seed", type=int, default=None, help="Random seed")
+    p_evolve.add_argument("--dry-run", action="store_true", help="Render prompts only, no API calls")
+    p_evolve.add_argument("--output", type=str, default="results/experiments", help="Output directory")
+    p_evolve.set_defaults(func=cmd_run_evolution)
 
     args = parser.parse_args()
     if not args.command:

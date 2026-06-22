@@ -1,88 +1,45 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Virtual environments
-venv/
+# Environment & secrets
 .env
-.venv
+*.local.yaml
+*.local.json
+*.local.yml
+*.local.ini
 
-# Configuration with secrets
-config.yaml
-.env
-*.key
-
-# Data & results (large files)
-data/*.parquet
-data/*.h5
-data/*.csv
-data/*.pkl
-results/*
-logs/*
-outputs/*
-!data/.gitkeep
-!results/.gitkeep
-!results/final_factor_library/.gitkeep
-!results/experiments/.gitkeep
-!results/cache/.gitkeep
-
-# Pytest
-.pytest_cache/
-.coverage
-
-# IDE
-.vscode/
-.idea/
-*.swp
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Temporary files
-*.tmp
-*.temp
-*.bak
-*.backup
-*.old
-*.log
-*.trace
-*.cache
-
-# Notebooks
-.ipynb_checkpoints/
-
-# Build artifacts
-*.egg-info/
-dist/
-build/
-
-# Type check / lint caches
-.mypy_cache/
-.ruff_cache/
-
-# Additional directories
-cache/
-tmp/
-temp/
+# Data directories
+data_teajoin_tushare/
+data/
 runs/
-artifacts/
 
-# Additional data formats (anywhere in repo)
+# Binary data formats
 *.parquet
+*.feather
+*.pkl
+*.pickle
+*.db
+*.sqlite
 *.h5
 *.hdf5
-*.feather
-*.pickle
-*.pkl
-*.csv.tmp
-*.json.tmp
 
-# Additional secrets / credentials
-.env.*
-config.local.yaml
-secrets.yaml
-credentials.json
-token.txt
-api_key.txt
+# Logs & temp
+*.log
+__pycache__/
+.cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# Reports (keep only public)
+reports/*
+!reports/public/
+!reports/public/*.md
+!reports/public/*.csv
+!reports/public/*.json

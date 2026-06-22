@@ -214,7 +214,20 @@ class ExperimentRunner:
             agents = AgentRegistry(llm_provider=provider)
             # Monkey-patch the provider's generate_sync with caching
             original_generate_sync = provider.generate_sync
-            provider.generate_sync = lambda prompt, temperature=0.7, max_tokens=2048, timeout=60: self._cached_generate(prompt, provider)
+            _self = self
+            _cache_dir = self.cache_dir
+            def _cached_generate_sync(prompt, temperature=0.7, max_tokens=2048, timeout=60):
+                cache_key = hashlib.sha256(prompt.encode()).hexdigest()
+                cache_file = _cache_dir / f"{cache_key}.json"
+                if cache_file.exists():
+                    return json.loads(cache_file.read_text(encoding="utf-8"))["response"]
+                response = original_generate_sync(prompt, temperature, max_tokens, timeout)
+                cache_file.write_text(
+                    json.dumps({"prompt": prompt, "response": response}, ensure_ascii=False),
+                    encoding="utf-8",
+                )
+                return response
+            provider.generate_sync = _cached_generate_sync
             raw_outputs = agents.generate_batch(batch_size=batch_size)
             provider.generate_sync = original_generate_sync
 
