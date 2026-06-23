@@ -18,7 +18,7 @@
 17. Selected: REJECT_PRODUCTION
 18. Stage22: False
 19. If rejected: archive as baseline
-20. Files: D:\workspace\cogalpha-factor-mining-clean\runs\teajoin_stage21_6_production_pofp_20260623_1113
+20. Files: <LOCAL_PATH>\workspace\cogalpha-factor-mining-clean\runs\teajoin_stage21_6_production_pofp_20260623_1113
 
 ---
 *Complete*

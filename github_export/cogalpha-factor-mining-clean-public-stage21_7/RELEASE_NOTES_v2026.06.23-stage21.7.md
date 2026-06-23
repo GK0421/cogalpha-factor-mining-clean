@@ -17,7 +17,7 @@ This is the final archive release of the CogAlpha Factor Mining Research Pipelin
 ## 2. Final Verdict
 
 - **Research Status:** Strong alpha discovery (Sharpe 3.89 in research)
-- **Production Status:** REJECT (Sharpe 0.66 at 30bps cost)
+- **Production Status:** REJECT_PRODUCTION (Sharpe 0.66 at 30bps cost)
 - **Stage22 Allowed:** NO
 - **Go-Live Allowed:** NO
 

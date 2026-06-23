@@ -19,7 +19,7 @@ These numbers may be cited as the definitive final results of the project:
 - **Stage21.6 best production 30bps Sharpe:** 0.66
 - **Stage21.6 Alpha Quality Score:** 71.2 / 100
 - **Production status:** REJECT_PRODUCTION
-- **Stage22 allowed:** False
+- Stage22 allowed: False
 - **Go-live allowed:** False
 
 ---
