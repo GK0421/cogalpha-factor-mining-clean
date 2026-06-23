@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-06-22T09:05:36.113079",
+  "universe_total": 5531,
+  "raw_csv": {
+    "total": 5093,
+    "valid": 5093,
+    "empty": 0,
+    "small": 0
+  },
+  "success_csv_codes": 4003,
+  "failed_csv_codes": 88,
+  "cooldown_csv_codes": 375,
+  "manifest": {
+    "total_entries": 5093,
+    "legacy_done": 5093,
+    "failed": 0,
+    "skipped": 0,
+    "skipped_existing_csv": 0,
+    "unflagged_with_rows": 0,
+    "actual_done": 5093
+  },
+  "reconciled_done": 5093,
+  "missing": 438,
+  "conflicts": 0,
+  "failed_to_retry": 88,
+  "cooldown_pending": 375,
+  "can_merge": true,
+  "can_proceed": true
+}

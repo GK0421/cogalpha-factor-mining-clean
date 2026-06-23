@@ -1,0 +1,107 @@
+{
+  "run_id": "run_42",
+  "generation_id": 0,
+  "ranked_candidate_ids": [
+    "f1"
+  ],
+  "elite_factor_ids": [
+    "f1"
+  ],
+  "selected_parent_ids": [
+    "f1"
+  ],
+  "offspring_count": 2,
+  "offspring_ids": [
+    "mut_165449",
+    "mut_206047"
+  ],
+  "generation_state": {
+    "generation_id": 0,
+    "candidate_count": 1,
+    "ranked_count": 1,
+    "elite_count": 1,
+    "selected_parent_count": 1,
+    "seed": 42,
+    "timestamp": "2026-06-21T01:37:15.432673+00:00",
+    "config_snapshot": {
+      "elite_size": 5,
+      "parent_count": 4,
+      "ranking_metric": "rank_score",
+      "parent_selection_strategy": "weighted_random",
+      "seed": 42,
+      "maximize": true,
+      "tie_breaker": "factor_id",
+      "scoring_config": null,
+      "elite_pool_config": null,
+      "parent_selector_config": null,
+      "enable_offspring_generation": true,
+      "offspring_count": 10,
+      "mutation_rate": 0.7,
+      "crossover_rate": 0.3,
+      "max_offspring_per_parent": 3,
+      "max_offspring_total": 20,
+      "variable_pool": [
+        "size",
+        "lev",
+        "roa",
+        "growth",
+        "turnover",
+        "bm",
+        "tobin_q",
+        "momentum",
+        "volatility"
+      ],
+      "constant_pool": [
+        -2.0,
+        -1.0,
+        -0.5,
+        0.5,
+        1.0,
+        2.0
+      ]
+    },
+    "warnings": [],
+    "errors": []
+  },
+  "diagnostics": {
+    "ranking_metric": "rank_score",
+    "number_of_valid_candidates": 1,
+    "number_of_invalid_candidates": 0,
+    "elite_ids": [
+      "f1"
+    ],
+    "selected_parent_ids": [
+      "f1"
+    ],
+    "ignored_fields": [
+      "test_metrics"
+    ],
+    "skipped_candidates": [],
+    "warnings": [],
+    "errors": []
+  },
+  "offspring_diagnostics": {
+    "generation_id": 0,
+    "parent_count": 1,
+    "mutation_count": 2,
+    "crossover_count": 0,
+    "valid_offspring_count": 2,
+    "rejected_count": 0,
+    "duplicate_count": 0,
+    "ignored_fields": [
+      "test_metrics"
+    ],
+    "parent_ids": [
+      "f1"
+    ],
+    "offspring_ids": [
+      "mut_165449",
+      "mut_206047"
+    ],
+    "operator_counts": {
+      "mutation:wrap_with_rank": 1,
+      "mutation:add_constant_shift": 1
+    },
+    "seed": 42
+  }
+}

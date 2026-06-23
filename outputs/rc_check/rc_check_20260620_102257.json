@@ -1,0 +1,21 @@
+{
+  "config_loaded": true,
+  "config_schema": {
+    "passed": true,
+    "missing_sections": [],
+    "config_path": "configs/rc_full_pipeline.example.yaml"
+  },
+  "imports_ok": true,
+  "import_details": {
+    "passed": true,
+    "errors": {}
+  },
+  "version_declared": true,
+  "version": "0.7.0-rc1",
+  "changelog_exists": true,
+  "readme_exists": true,
+  "no_secrets": true,
+  "git_clean": false,
+  "docs_complete": true,
+  "sample_runnable": true
+}

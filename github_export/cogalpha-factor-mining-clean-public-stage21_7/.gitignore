@@ -1,0 +1,59 @@
+# Environment & secrets
+.env
+*.local.yaml
+*.local.json
+*.local.yml
+*.local.ini
+
+# Data directories
+data_teajoin_tushare/
+data/
+runs/
+
+# Binary data formats
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.db
+*.sqlite
+*.h5
+*.hdf5
+
+# Logs & temp
+*.log
+__pycache__/
+.cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# Reports (keep only public)
+reports/*
+!reports/public/
+!reports/public/*.md
+!reports/public/*.csv
+!reports/public/*.json
+
+# Additional secrets / credentials
+.env.*
+config.local.yaml
+secrets.yaml
+credentials.json
+token.txt
+api_key.txt
+
+# Local scripts directory (never commit)
+scripts_local/
+
+# Local config files (never commit)
+configs/*.local.yaml

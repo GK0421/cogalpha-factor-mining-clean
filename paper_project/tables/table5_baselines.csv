@@ -1,0 +1,10 @@
+baseline_name,description,train_ic,holdout_ic,status,data_status,execution_status,evidence_level
+random_factor,Random noise placebo baseline,0.0,0.0,FUTURE_BENCHMARK,REAL_A_SHARE_DATA,NOT_YET_RUN,PROTOCOL_TEMPLATE
+simple_momentum,Past 20-day return momentum,0.0,0.0,FUTURE_BENCHMARK,REAL_A_SHARE_DATA,NOT_YET_RUN,PROTOCOL_TEMPLATE
+short_term_reversal,Past 5-day return reversal,0.0,0.0,FUTURE_BENCHMARK,REAL_A_SHARE_DATA,NOT_YET_RUN,PROTOCOL_TEMPLATE
+volume_shock,Abnormal volume spike,0.0,0.0,FUTURE_BENCHMARK,REAL_A_SHARE_DATA,NOT_YET_RUN,PROTOCOL_TEMPLATE
+volatility_factor,Realized volatility,0.0,0.0,FUTURE_BENCHMARK,REAL_A_SHARE_DATA,NOT_YET_RUN,PROTOCOL_TEMPLATE
+lasso_baseline,LASSO regression on OHLCV features,0.0,0.0,FUTURE_BENCHMARK,REAL_A_SHARE_DATA,NOT_YET_RUN,PROTOCOL_TEMPLATE
+tree_baseline,Random Forest / XGBoost baseline,0.0,0.0,FUTURE_BENCHMARK,REAL_A_SHARE_DATA,NOT_YET_RUN,PROTOCOL_TEMPLATE
+gp_baseline,Simple Genetic Programming baseline,0.0,0.0,FUTURE_BENCHMARK,REAL_A_SHARE_DATA,NOT_YET_RUN,PROTOCOL_TEMPLATE
+cogalpha_llm,CogAlpha LLM-generated factors (real run),0.015513,0.0,REAL_DEEPSEEK_RUN,REAL_A_SHARE_DATA,REAL_DEEPSEEK_COMPLETED,REAL_A_SHARE_DATA

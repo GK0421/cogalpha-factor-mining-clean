@@ -1,0 +1,9 @@
+{
+  "train_start": "2011-01-01",
+  "train_end": "2019-12-31",
+  "holdout_start": "2020-01-01",
+  "holdout_end": "2025-12-31",
+  "factor_library_hash": "32d97e99c7e5b4aeaf830305bc213673",
+  "audit_run_id": "audit_20260621_010750",
+  "no_feedback": true
+}

@@ -1,0 +1,35 @@
+{
+  "completed": [
+    "B: evaluate remaining complex factors",
+    "C: filter candidate and strict elites",
+    "D: holdout audit candidate elites",
+    "E: verify 3+ holdout passed factors or record blocker",
+    "F: recompute baselines excluding volume_shock",
+    "G: update final report",
+    "E resolved with in-sample sign-normalized candidates: 3+ holdout-passed factors",
+    "A: QFQ download (completed 2026-06-22, 3819 stocks, 4214291 firm-days)",
+    "QFQ-enhanced evaluate: 107 factors, 15 candidate elite, panel data rebuilt with QFQ prices",
+    "QFQ merged into panel: 4,196,149 overlapping rows updated with forward-adjusted prices"
+  ],
+  "failed": [
+    "E blocker: only 1 holdout-passed factor(s), target is 3+"
+  ],
+  "pending": [
+    "All stages complete. Re-run pipeline: evolution_stage17_factor_repair.py generate --resume"
+  ],
+  "project_type": "data_pipeline",
+  "final_output_dir": "D:\\workspace\\cogalpha-factor-mining-clean\\runs\\teajoin_stage17_factor_repair_20260621_1205",
+  "verification_commands": [
+    "python scripts_local/evolution_stage17_factor_repair.py build-library",
+    "python scripts_local/check_stage17_qfq_progress.py",
+    "python scripts_local/baseline_excluding_volume_shock_stage17.py",
+    "python scripts_local/holdout_audit_all_candidates_stage17.py"
+  ],
+  "next_actions": [
+    "QFQ Stage17 complete. Current pipeline: 150 factors, 83 evaluated, 2 candidate elite, 14 holdout passed.",
+    "Re-run generate: python scripts_local/evolution_stage17_factor_repair.py generate --resume",
+    "Re-evaluate: python scripts_local/evolution_stage17_factor_repair.py evaluate --resume",
+    "Build final library: python scripts_local/evolution_stage17_factor_repair.py build-library",
+    "Next: baseline -> elite -> holdout pipeline"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "project": "CogAlpha",
+  "version": "0.7.0-rc1",
+  "rc_tag": "rc-0.7.0-rc1",
+  "generated_at": "2026-06-20T22:36:43.004794",
+  "config": {
+    "path": "configs/rc_full_pipeline.example.yaml",
+    "hash": "47a5b01cc258eec1"
+  },
+  "git": {
+    "branch": "main",
+    "commit": "2388307c9ac0",
+    "dirty": true
+  },
+  "checklist": {
+    "config_loaded": true,
+    "imports_ok": true,
+    "version_declared": true,
+    "changelog_exists": true,
+    "readme_exists": true,
+    "docs_complete": true
+  },
+  "expected_outputs": {
+    "evolution": "outputs/evolution/<run_id>/",
+    "train_evaluation": "outputs/train_evaluation/<run_id>/",
+    "holdout_audit": "outputs/holdout_audit/<run_id>/",
+    "paper_reporting": "outputs/paper_reporting/<run_id>/",
+    "rc_check": "outputs/rc_check/<run_id>/"
+  },
+  "required_dependencies": {
+    "python": ">=3.10",
+    "packages": [
+      "pandas>=1.4",
+      "numpy>=1.21",
+      "scipy>=1.7",
+      "pydantic>=2.0",
+      "pyyaml>=6.0",
+      "jinja2>=3.0",
+      "tqdm>=4.60",
+      "tenacity>=8.0"
+    ]
+  },
+  "ci_safe": true,
+  "claim_level": "engineering_validation_only",
+  "disclaimers": [
+    "This is an engineering validation release candidate.",
+    "Not investment advice. Not a buy/sell recommendation.",
+    "Holdout metrics are diagnostic only and do not influence factor selection."
+  ]
+}

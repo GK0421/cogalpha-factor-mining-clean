@@ -1,0 +1,41 @@
+{
+  "run_id": "run_42",
+  "generation_count": 2,
+  "final_elite_count": 5,
+  "best_factor_id": "f0",
+  "best_train_metrics": {
+    "train_ic": 0.020684,
+    "train_rank_ic": 0.238533,
+    "train_ir": 1.679687,
+    "train_turnover": 0.407318,
+    "train_coverage": 0.786355,
+    "train_missing_rate": 0.164141
+  },
+  "run_diagnostics": {
+    "total_generations": 2,
+    "best_score": 0.0,
+    "termination_reason": "max_generations reached (2 >= 2)",
+    "ignored_fields": [
+      "test_metrics"
+    ]
+  },
+  "audit_trail_count": 2,
+  "config_snapshot": {
+    "max_generations": 2,
+    "elite_size": 5,
+    "parent_count": 4,
+    "ranking_metric": "train_ic",
+    "maximize": true,
+    "parent_selection_strategy": "weighted_random",
+    "enable_train_evaluation": true,
+    "enable_offspring_generation": true,
+    "mutation_rate": 0.7,
+    "crossover_rate": 0.3,
+    "max_offspring_per_parent": 3,
+    "max_offspring_total": 20,
+    "seed": 42,
+    "evaluation_seed": 42,
+    "stop_if_no_improvement_rounds": null,
+    "min_improvement": 0.0
+  }
+}

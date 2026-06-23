@@ -1,0 +1,16 @@
+{
+  "run_id": "20260621_014122",
+  "timestamp": "2026-06-21T01:41:22.989588+00:00",
+  "config_hash": "049bc117be589d51",
+  "data_hash": "224ec3d072eaad39",
+  "git_commit": "2388307c9ac069b3f84049dd5acd6d88080e1c34",
+  "random_seed": 42,
+  "data_source": "synthetic",
+  "provider": "deepseek",
+  "num_factors_requested": 8,
+  "num_factors_generated": 0,
+  "num_elite": 0,
+  "num_valid": 0,
+  "num_invalid": 0,
+  "status": "dry_run"
+}

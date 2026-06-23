@@ -1,0 +1,10 @@
+{
+  "interface": "stock_zh_a_spot_em",
+  "download_time": "2026-06-21T09:58:35.572384",
+  "total_symbols": 5527,
+  "sh_count": 2313,
+  "sz_count": 2893,
+  "bj_count": 321,
+  "st_count": 225,
+  "akshare_version": "1.18.64"
+}

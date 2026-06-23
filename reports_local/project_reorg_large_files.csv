@@ -1,0 +1,8 @@
+file_path,size_bytes,size_mb
+data_teajoin_tushare\processed\ashare_daily_teajoin_2020_2024.parquet,517609961,493.6
+archive\stage16_teajoin_2020_2024_before_factor_repair_20260621_1205\ashare_panel_teajoin_tushare_2020_2024.parquet,413947822,394.8
+data_teajoin_tushare\processed\ashare_panel_teajoin_tushare_2020_2024.parquet,413947822,394.8
+data_teajoin_tushare\processed\ashare_daily_basic_2020_2024.parquet,270291856,257.8
+data_teajoin_tushare\processed\ashare_daily_raw_2020_2024.parquet,167104798,159.4
+data_teajoin_tushare\processed\ashare_panel_teajoin_tushare.parquet,95478541,91.1
+data_teajoin_tushare\processed\ashare_daily_basic.parquet,61905644,59.0

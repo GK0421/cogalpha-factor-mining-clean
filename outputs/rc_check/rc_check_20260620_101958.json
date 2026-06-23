@@ -1,0 +1,30 @@
+{
+  "config_loaded": false,
+  "config_schema": {
+    "passed": false,
+    "missing_sections": [
+      "project",
+      "runtime",
+      "evaluation",
+      "holdout",
+      "reporting"
+    ],
+    "config_path": "configs/rc_full_pipeline.example.yaml"
+  },
+  "imports_ok": false,
+  "import_details": {
+    "passed": false,
+    "errors": {
+      "cogalpha.factors.executor": "No module named 'cogalpha.factors.executor'",
+      "cogalpha.reports.holdout_audit_report": "No module named 'cogalpha.reports.holdout_audit_report'"
+    }
+  },
+  "version_declared": true,
+  "version": "0.7.0-rc1",
+  "changelog_exists": true,
+  "readme_exists": true,
+  "no_secrets": true,
+  "git_clean": false,
+  "docs_complete": true,
+  "sample_runnable": false
+}

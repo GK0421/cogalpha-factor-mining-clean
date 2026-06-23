@@ -1,0 +1,13 @@
+{
+  "download_time": "2026-06-21T10:01:28.914886",
+  "akshare_version": "1.18.64",
+  "start_date": "20100101",
+  "end_date": "20251231",
+  "adjust": "qfq",
+  "market": "hs",
+  "total_symbols_requested": 50,
+  "success_count": 0,
+  "fail_count": 50,
+  "panel_rows": 0,
+  "panel_cols": 0
+}

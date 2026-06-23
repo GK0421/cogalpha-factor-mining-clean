@@ -1,0 +1,31 @@
+{
+  "last_generation_id": 0,
+  "candidate_ids": [
+    "f1"
+  ],
+  "elite_ids": [
+    "f1"
+  ],
+  "config_snapshot": {
+    "max_generations": 1,
+    "elite_size": 5,
+    "parent_count": 4,
+    "ranking_metric": "train_ic",
+    "maximize": true,
+    "parent_selection_strategy": "weighted_random",
+    "enable_train_evaluation": true,
+    "enable_offspring_generation": true,
+    "mutation_rate": 0.7,
+    "crossover_rate": 0.3,
+    "max_offspring_per_parent": 3,
+    "max_offspring_total": 20,
+    "seed": 42,
+    "evaluation_seed": 42,
+    "stop_if_no_improvement_rounds": null,
+    "min_improvement": 0.0
+  },
+  "seed": 42,
+  "audit_summary": {
+    "entries": 1
+  }
+}

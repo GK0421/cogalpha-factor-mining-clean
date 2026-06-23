@@ -1,0 +1,10 @@
+{
+  "forward_horizon": 5,
+  "min_cross_section_size": 30,
+  "quantile_count": 5,
+  "winsorize_enabled": true,
+  "winsorize_lower": 0.01,
+  "winsorize_upper": 0.99,
+  "neutralization_enabled": false,
+  "no_feedback": true
+}

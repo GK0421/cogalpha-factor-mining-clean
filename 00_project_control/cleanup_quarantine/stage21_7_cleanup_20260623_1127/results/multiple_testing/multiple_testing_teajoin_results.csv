@@ -1,0 +1,5 @@
+method,n_tested,n_significant,alpha
+raw_pvalue,100,0,0.05
+benjamini_hochberg,100,0,0.05
+bonferroni,100,0,0.05
+holm,100,0,0.05

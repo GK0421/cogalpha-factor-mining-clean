@@ -1,0 +1,3 @@
+generation_id,candidate_count,elite_count,parent_count,offspring_count,best_train_ic,seed
+0,4,4,4,12,0.163583,42
+1,16,5,4,12,0.185761,42

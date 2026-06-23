@@ -1,0 +1,7 @@
+factor_id,agent_id,status,ic,rankic,icir,rankicir,composite_score,long_short_return
+mock_f9692eea,mock,valid,0.090909,0.090909,0.091287,0.091287,,nan
+mock_30449b1c,mock,valid,0.123596,0.123596,0.12455,0.12455,,nan
+mock_a709730b,mock,valid,0.033708,0.033708,0.033727,0.033727,,nan
+mock_0417b27e,mock,valid,0.090909,0.090909,0.091287,0.091287,,nan
+mock_969c1b43,mock,valid,0.123596,0.123596,0.12455,0.12455,,nan
+mock_f8564878,mock,valid,0.033708,0.033708,0.033727,0.033727,,nan

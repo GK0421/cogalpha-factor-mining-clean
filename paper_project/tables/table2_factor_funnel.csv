@@ -1,0 +1,9 @@
+stage,count,description,data_status,execution_status,evidence_level
+generated_candidates,8,DeepSeek generated 8 raw factor outputs,REAL_A_SHARE_DATA,REAL_DEEPSEEK_COMPLETED,REAL_A_SHARE_DATA
+syntax_valid,8,All 8 factors parsed successfully,REAL_A_SHARE_DATA,REAL_DEEPSEEK_COMPLETED,REAL_A_SHARE_DATA
+runtime_valid,4,4 factors passed quality and leakage checks,REAL_A_SHARE_DATA,REAL_DEEPSEEK_COMPLETED,REAL_A_SHARE_DATA
+leakage-clean,4,4 factors passed leakage detection (2 failed future info leakage),REAL_A_SHARE_DATA,REAL_DEEPSEEK_COMPLETED,REAL_A_SHARE_DATA
+train-evaluable,2,2 factors successfully evaluated on train period,REAL_A_SHARE_DATA,REAL_TRAIN_EVAL_COMPLETED,REAL_A_SHARE_DATA
+elite_retained,0,No factors met elite threshold (composite_score > 0.15),REAL_A_SHARE_DATA,REAL_TRAIN_EVAL_COMPLETED,REAL_A_SHARE_DATA
+frozen_for_holdout,4,4 factors frozen in FrozenFactorLibrary,REAL_A_SHARE_DATA,REAL_HOLDOUT_AUDIT_COMPLETED,REAL_A_SHARE_DATA
+holdout_valid,0,All 4 factors failed execution on holdout data,REAL_A_SHARE_DATA,REAL_HOLDOUT_AUDIT_COMPLETED,REAL_A_SHARE_DATA

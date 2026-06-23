@@ -1,0 +1,10 @@
+test_name,description,status,result_summary,data_status,execution_status,evidence_level
+different forward horizons,IC computed with 1-day / 5-day / 10-day / 20-day forward returns,PENDING,[PLACEHOLDER],SYNTHETIC_PLACEHOLDER,MOCK_PIPELINE_ONLY,PROTOCOL_TEMPLATE
+different winsorization,Factors evaluated at 1% / 2.5% / 5% winsorization thresholds,PENDING,[PLACEHOLDER],SYNTHETIC_PLACEHOLDER,MOCK_PIPELINE_ONLY,PROTOCOL_TEMPLATE
+industry neutralization,IC computed after subtracting industry mean within each sector,PENDING,[PLACEHOLDER],SYNTHETIC_PLACEHOLDER,MOCK_PIPELINE_ONLY,PROTOCOL_TEMPLATE
+market-cap neutralization,IC computed after residualizing against log(market cap),PENDING,[PLACEHOLDER],SYNTHETIC_PLACEHOLDER,MOCK_PIPELINE_ONLY,PROTOCOL_TEMPLATE
+excluding extreme market periods,Holdout re-run excluding top/bottom 5% volatility days,PENDING,[PLACEHOLDER],SYNTHETIC_PLACEHOLDER,MOCK_PIPELINE_ONLY,PROTOCOL_TEMPLATE
+subperiod holdout diagnostics,Year-by-year / half-year holdout IC breakdown,PENDING,[PLACEHOLDER],SYNTHETIC_PLACEHOLDER,MOCK_PIPELINE_ONLY,PROTOCOL_TEMPLATE
+transaction cost stress test,Net Sharpe after 10 / 20 / 50 bps round-trip cost assumptions,PENDING,[PLACEHOLDER],SYNTHETIC_PLACEHOLDER,MOCK_PIPELINE_ONLY,PROTOCOL_TEMPLATE
+multiple testing adjustment,FDR / Bonferroni / Benjamini-Hochberg adjusted significance,PENDING,[PLACEHOLDER],SYNTHETIC_PLACEHOLDER,MOCK_PIPELINE_ONLY,PROTOCOL_TEMPLATE
+PBO deflated Sharpe,Probability of backtest overfitting (PBO) and deflated Sharpe ratio,PENDING,[PLACEHOLDER],SYNTHETIC_PLACEHOLDER,MOCK_PIPELINE_ONLY,PROTOCOL_TEMPLATE

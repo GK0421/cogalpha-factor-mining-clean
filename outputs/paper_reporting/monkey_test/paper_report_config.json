@@ -1,0 +1,45 @@
+{
+  "run_id": "monkey_test",
+  "output_root": "outputs/paper_reporting",
+  "title": "CogAlpha Sample Paper Report",
+  "authors": [
+    "Research Team"
+  ],
+  "institution": "CogAlpha Lab",
+  "paper_version": "0.1.0",
+  "sample_mode": true,
+  "include_lineage": true,
+  "include_factor_cards": true,
+  "include_model_card": true,
+  "include_data_audit": true,
+  "include_leakage_appendix": true,
+  "include_no_feedback_appendix": true,
+  "include_reproducibility": true,
+  "include_methodology": true,
+  "include_limitations": true,
+  "git_commit": "unknown",
+  "data_source": "synthetic",
+  "factor_library_path": "sample_data/evolution/sample_candidates.json",
+  "holdout_contract_path": "",
+  "holdout_metrics_path": "",
+  "train_evaluation_path": "",
+  "experiment_manifest_path": "",
+  "seeds": {
+    "numpy": 42,
+    "random": 42
+  },
+  "disclaimer": "This report is for research reproducibility and documentation only. It is not investment advice. No buy or sell recommendations are made. Past performance does not guarantee future results.",
+  "allowed_claims": [
+    "We document the methodology used to generate factors.",
+    "We report in-sample and out-of-sample metrics as diagnostic statistics.",
+    "We disclose data sources, preprocessing steps, and limitations."
+  ],
+  "forbidden_claims": [
+    "stable alpha",
+    "buy recommendation",
+    "sell recommendation",
+    "investment advice",
+    "guaranteed return",
+    "risk-free"
+  ]
+}

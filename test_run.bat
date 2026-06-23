@@ -1,0 +1,1 @@
+C:\Users\gk_24\AppData\Local\Programs\Python\Python310\python.exe D:\workspace\cogalpha-factor-mining-clean\scripts_local\download_qfq_teajoin_tushare_stage17.py --resume --workers 3 --retry 5 > D:\workspace\cogalpha-factor-mining-clean\logs_local\active\test_stdout.log 2> D:\workspace\cogalpha-factor-mining-clean\logs_local\active\test_stderr.log
