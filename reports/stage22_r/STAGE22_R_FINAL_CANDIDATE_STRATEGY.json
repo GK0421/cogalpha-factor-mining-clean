@@ -1,0 +1,23 @@
+{
+  "strategy_id": "S003",
+  "status": "REJECT_PRODUCTION_REDESIGN",
+  "selected_factors": [
+    "fac_s17_082",
+    "fac_s17_128",
+    "fac_s17_128",
+    "fac_s17_128",
+    "fac_s17_128"
+  ],
+  "structure": "combined_rank",
+  "n_stocks": 200,
+  "rebalance": "weekly",
+  "cost_bps": 30,
+  "wf_sharpe_avg": 1.0195,
+  "wf_sharpe_min": -1.7618,
+  "oos_sharpe_30bps": -1.23,
+  "max_drawdown": -0.1455,
+  "turnover": 0.2552,
+  "capacity": 10000000,
+  "known_risks": "OOS not pristine; walk-forward may still overfit; cost sensitivity high",
+  "stage23_allowed": false
+}

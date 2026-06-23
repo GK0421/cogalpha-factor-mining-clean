@@ -1,0 +1,380 @@
+12:08:48 ============================================================
+12:08:48 Stage22-R: Production-First Redesign Starting
+12:08:48 ============================================================
+12:08:48 Loading parquet panel...
+12:08:52 Loaded 5,753,706 rows, 1207 dates, 5563 symbols
+12:08:52 Columns: 22 (including 0 factor columns)
+12:08:52 Load time: 3.4s
+12:08:52 Loading factor leaderboard...
+12:08:52 Leaderboard: 107 factors
+12:08:52 Factors in leaderboard with data: 0
+12:08:52 Precomputing returns matrix...
+12:08:56 Returns matrix: 1206 dates x 5563 symbols
+12:08:56 Precompute time: 4.8s
+12:08:56 Building production-first backtest engine...
+12:08:56 ============================================================
+12:08:56 Stage22-R-C: Production-first factor evaluation (IS: 2020-2022)
+12:08:56 ============================================================
+12:08:56 Evaluating top 30 factors from leaderboard
+12:08:56   SKIP fac_s17_128: not in parquet
+12:08:56   SKIP fac_s17_050: not in parquet
+12:08:56   SKIP fac_s17_143: not in parquet
+12:08:56   SKIP fac_s17_141: not in parquet
+12:08:56   SKIP fac_s17_103: not in parquet
+12:08:56   SKIP fac_s17_049: not in parquet
+12:08:56   SKIP fac_s17_054: not in parquet
+12:08:56   SKIP fac_s17_105: not in parquet
+12:08:56   SKIP fac_s17_053: not in parquet
+12:08:56   SKIP fac_s17_085: not in parquet
+12:08:56   SKIP fac_s17_136: not in parquet
+12:08:56   SKIP fac_s17_130: not in parquet
+12:08:56   SKIP fac_s17_107: not in parquet
+12:08:56   SKIP fac_s17_149: not in parquet
+12:08:56   SKIP fac_s17_120: not in parquet
+12:08:56   SKIP fac_s17_150: not in parquet
+12:08:56   SKIP fac_s17_091: not in parquet
+12:08:56   SKIP fac_s17_022: not in parquet
+12:08:56   SKIP fac_s17_148: not in parquet
+12:08:56   SKIP fac_s17_061: not in parquet
+12:08:56   SKIP fac_s17_036: not in parquet
+12:08:56   SKIP fac_s17_062: not in parquet
+12:08:56   SKIP fac_s17_082: not in parquet
+12:08:56   SKIP fac_s17_040: not in parquet
+12:08:56   SKIP fac_s17_119: not in parquet
+12:08:56   SKIP fac_s17_051: not in parquet
+12:08:56   SKIP fac_s17_081: not in parquet
+12:08:56   SKIP fac_s17_047: not in parquet
+12:08:56   SKIP fac_s17_038: not in parquet
+12:08:56   SKIP fac_s17_080: not in parquet
+12:08:56 Evaluation time: 0.0s
+12:08:56 Factors with valid backtests: 0
+12:08:56 Saved: stage22_R_C_factor_production_scores_IS.csv
+12:08:56 ============================================================
+12:08:56 Stage22-R-D: Production-first factor selection
+12:08:56 ============================================================
+12:08:56 FAIL-FAST: No factors passed backtest
+12:08:56 ============================================================
+12:08:56 Stage22-R-E: Portfolio design matrix
+12:08:56 ============================================================
+12:08:56 No portfolio results generated
+12:08:56 ============================================================
+12:08:56 Stage22-R-F: Walk-forward validation
+12:08:56 ============================================================
+12:08:56   Fold 1: train 2020-01-01-2021-12-31, test 2022-01-01-2022-12-31
+12:08:56     SKIP: insufficient selected factors
+12:08:56   Fold 2: train 2020-01-01-2022-12-31, test 2023-01-01-2023-12-31
+12:08:56     SKIP: insufficient selected factors
+12:08:56   Fold 3: train 2021-01-01-2023-12-31, test 2024-01-01-2024-12-31
+12:08:56     SKIP: insufficient selected factors
+12:08:56 No walk-forward results
+12:08:56 ============================================================
+12:08:56 Stage22-R-G: OOS Holdout (2023-2024)
+12:08:56 ============================================================
+12:08:56 SKIP: insufficient factors
+12:08:56 ============================================================
+12:08:56 Stage22-R-I: Final strategy selection
+12:08:56 ============================================================
+12:08:56 Insufficient walk-forward results: 0 folds
+12:08:56 STATUS: REJECT_PRODUCTION_REDESIGN
+12:08:56 Saved: STAGE22_R_FINAL_CANDIDATE_STRATEGY.json
+12:08:56 ============================================================
+12:08:56 Stage22-R-H: Failure/success attribution
+12:08:56 ============================================================
+12:15:43 ============================================================
+12:15:43 Stage22-R: Production-First Redesign Starting
+12:15:43 ============================================================
+12:15:43 Loading main parquet (prices + next_ret)...
+12:15:44 Main: 5,753,706 rows, cols: ['symbol', 'trade_date', 'open', 'high', 'low', 'close', 'pre_close', 'change', 'pct_chg', 'vol', 'amount', 'basic_turnover_rate', 'basic_turnover_rate_f', 'basic_volume_ratio', 'basic_pe', 'basic_pb', 'basic_ps', 'basic_total_share', 'basic_float_share', 'basic_free_share', 'basic_total_mv', 'basic_circ_mv']
+12:15:44 Loading precomputed factors...
+12:15:47 Precomputed: 5,753,706 rows, 95 cols
+12:15:47 Merging...
+12:15:56 Merged: 5,748,143 rows, 1206 dates, 5563 symbols
+12:15:56 Load+merge time: 13.3s
+12:15:56 Loading factor leaderboard...
+12:15:56 Leaderboard: 107 factors
+12:15:56 Building factor pool mapping...
+12:15:56 Precomputed factor columns: 93
+12:15:56 Mapped 93 precomputed columns to leaderboard
+12:15:56   __rsi_proxy_5d -> fac_s17_065 (rsi_proxy_5d)
+12:15:56   __rsi_proxy_10d -> fac_s17_067 (rsi_proxy_10d)
+12:15:56   __rsi_proxy_20d -> fac_s17_069 (rsi_proxy_20d)
+12:15:56   __rsi_proxy_60d -> fac_s17_071 (rsi_proxy_60d)
+12:15:56   __range_ratio -> __range_ratio (__range_ratio)
+12:15:57 Saved: stage22_R_B_factor_pool_inventory.csv
+12:15:57 Precomputing returns matrix...
+12:16:00 Returns matrix: 1206 dates x 5563 symbols
+12:16:00 Precompute time: 3.9s
+12:16:00 Building production-first backtest engine...
+12:16:00 ============================================================
+12:16:00 Stage22-R-C: Production-first factor evaluation (IS: 2020-2022)
+12:16:00 ============================================================
+12:16:00 Evaluating top 30 mapped factors from pool
+12:17:38   1/30 fac_s17_128: dir=-1, 30bps Sharpe=4.23, ret=35.1%, dd=-1.8%, turn=0.31
+12:18:46   2/30 fac_s17_128: dir=-1, 30bps Sharpe=3.59, ret=26.4%, dd=-2.6%, turn=0.08
+12:20:03   3/30 fac_s17_128: dir=-1, 30bps Sharpe=4.16, ret=33.2%, dd=-2.0%, turn=0.15
+12:23:25 ============================================================
+12:23:25 Stage22-R: Production-First Redesign (FAST)
+12:23:25 ============================================================
+12:23:25 Loading data...
+12:23:40 Merged: 5,748,143 rows, 1206 dates, 5563 symbols
+12:23:40 Load time: 15.8s
+12:23:40 Precomputing returns matrix and rebalance dates...
+12:24:04 ============================================================
+12:24:04 Stage22-R: Production-First Redesign (FAST)
+12:24:04 ============================================================
+12:24:04 Loading data...
+12:24:18 Merged: 5,748,143 rows, 1206 dates, 5563 symbols
+12:24:19 Load time: 14.8s
+12:24:19 Precomputing returns matrix and rebalance dates...
+12:24:22 Returns: (1206, 5563), weekly reb: 255, monthly reb: 60
+12:24:22 Precompute time: 3.2s
+12:24:22 Building ultra-fast backtest engine...
+12:24:22 ============================================================
+12:24:22 Stage22-R-C: Production-first factor evaluation (IS: 2020-2022)
+12:24:22 ============================================================
+12:24:22 Evaluating top 15 mapped factors
+12:25:27   1/15 fac_s17_128: dir=-1, 30bps Sharpe=2.69, ret=4.9%, dd=-0.9%, turn=0.15
+12:26:34   2/15 fac_s17_128: dir=-1, 30bps Sharpe=2.72, ret=5.1%, dd=-0.9%, turn=0.22
+12:27:45   3/15 fac_s17_128: dir=-1, 30bps Sharpe=2.12, ret=4.1%, dd=-0.9%, turn=0.31
+12:28:43   4/15 fac_s17_128: dir=-1, 30bps Sharpe=2.34, ret=3.9%, dd=-0.7%, turn=0.08
+12:31:50 ============================================================
+12:31:50 Stage22-R: ULTRA-FAST
+12:31:50 ============================================================
+12:31:50 Loading data...
+12:32:10 Merged: 5,748,143 rows, 1206 dates, 5563 symbols
+12:32:10 Saved pool inventory. Time: 19.6s
+12:32:10 Precomputing wide matrices...
+12:32:14 Returns matrix: 1206 dates x 5563 symbols
+12:35:49 ============================================================
+12:35:49 Stage22-R: ULTRA-FAST (memory-efficient)
+12:35:49 ============================================================
+12:35:49 Loading data...
+12:36:01 Merged: 5,748,143 rows, 1206 dates, 5563 symbols
+12:36:01 Load time: 12.2s
+12:36:01 Precomputing returns matrix...
+12:36:04 Returns matrix: 1206 dates x 5563 symbols
+12:36:04 Weekly reb: 255 dates, Monthly reb: 60 dates
+12:36:04 Precompute time: 2.7s
+12:36:04 Building ultra-fast backtest engine...
+12:36:04 ============================================================
+12:36:04 Stage22-R-C: Production-first factor evaluation (IS: 2020-2022)
+12:36:04 ============================================================
+12:36:08   1/15 fac_s17_128: dir=-1, 30bps Sharpe=1.11, ret=8.0%, dd=-5.3%, turn=0.10 (4.3s)
+12:36:12   2/15 fac_s17_128: dir=-1, 30bps Sharpe=1.34, ret=9.8%, dd=-5.3%, turn=0.15 (4.4s)
+12:36:17   3/15 fac_s17_128: dir=-1, 30bps Sharpe=1.27, ret=9.6%, dd=-5.4%, turn=0.20 (4.5s)
+12:36:21   4/15 fac_s17_128: dir=-1, 30bps Sharpe=0.82, ret=5.2%, dd=-4.2%, turn=0.06 (4.1s)
+12:36:26   5/15 fac_s17_141: dir=1, 30bps Sharpe=-2.86, ret=-12.8%, dd=-7.8%, turn=0.79 (4.6s)
+12:36:30   6/15 fac_s17_103: dir=1, 30bps Sharpe=-2.06, ret=-8.0%, dd=-6.3%, turn=0.50 (4.3s)
+12:36:35   7/15 fac_s17_049: dir=-1, 30bps Sharpe=0.86, ret=5.4%, dd=-4.7%, turn=0.18 (4.5s)
+12:36:39   8/15 fac_s17_049: dir=-1, 30bps Sharpe=0.97, ret=6.1%, dd=-4.7%, turn=0.23 (4.5s)
+12:36:44   9/15 fac_s17_049: dir=-1, 30bps Sharpe=0.92, ret=5.7%, dd=-4.5%, turn=0.13 (4.8s)
+12:36:49   10/15 fac_s17_049: dir=-1, 30bps Sharpe=1.08, ret=5.9%, dd=-3.8%, turn=0.09 (4.7s)
+12:36:54   11/15 fac_s17_105: dir=1, 30bps Sharpe=-1.53, ret=-6.5%, dd=-5.6%, turn=0.43 (5.3s)
+12:36:58   12/15 fac_s17_085: dir=1, 30bps Sharpe=-3.10, ret=-7.9%, dd=-4.8%, turn=0.27 (4.2s)
+12:37:03   13/15 fac_s17_107: dir=1, 30bps Sharpe=-2.21, ret=-7.6%, dd=-6.0%, turn=0.39 (4.3s)
+12:37:07   14/15 fac_s17_022: dir=1, 30bps Sharpe=-3.36, ret=-16.7%, dd=-10.4%, turn=0.76 (4.3s)
+12:37:11   15/15 fac_s17_082: dir=-1, 30bps Sharpe=1.65, ret=9.4%, dd=-4.0%, turn=0.25 (4.0s)
+12:37:11 Evaluation time: 67.3s
+12:37:11 Factors with valid backtests: 15
+12:37:11 Saved: stage22_R_C_factor_production_scores_IS.csv
+12:37:11 ============================================================
+12:37:11 Stage22-R-D: Production-first factor selection
+12:37:11 ============================================================
+12:37:11 Selected after hard filters: 0 factors
+12:37:11 Saved: stage22_R_D_selected_production_factors.csv
+12:37:11 ============================================================
+12:37:11 Stage22-R-E: Portfolio design matrix
+12:37:11 ============================================================
+12:37:11 No portfolio results
+12:37:11 ============================================================
+12:37:11 Stage22-R-F: Walk-forward validation
+12:37:11 ============================================================
+12:37:11   Fold 1: train 2020-01-01-2021-12-31, test 2022-01-01-2022-12-31
+12:37:11     SKIP: insufficient factors
+12:37:11   Fold 2: train 2020-01-01-2022-12-31, test 2023-01-01-2023-12-31
+12:37:11     SKIP: insufficient factors
+12:37:11   Fold 3: train 2021-01-01-2023-12-31, test 2024-01-01-2024-12-31
+12:37:11     SKIP: insufficient factors
+12:37:11 No walk-forward results
+12:37:11 ============================================================
+12:37:11 Stage22-R-G: OOS Holdout (2023-2024)
+12:37:11 ============================================================
+12:37:11 SKIP: insufficient factors
+12:37:11 ============================================================
+12:37:11 Stage22-R-I: Final strategy selection
+12:37:11 ============================================================
+12:37:11 Insufficient WF results: 0 folds
+12:37:11 STATUS: REJECT_PRODUCTION_REDESIGN
+12:37:11 Saved: STAGE22_R_FINAL_CANDIDATE_STRATEGY.json
+12:37:11 ============================================================
+12:37:11 Stage22-R-H: Failure/success attribution
+12:37:11 ============================================================
+12:37:11 Saved: stage22_R_H_failure_or_success_attribution.md
+12:37:11 ============================================================
+12:37:11 Stage22-R-A: Problem diagnosis
+12:37:11 ============================================================
+12:37:11 Saved: stage22_R_A_problem_diagnosis.md
+12:37:11 ============================================================
+12:37:11 Stage22-R-J: Relation to Stage21.7 archive
+12:37:11 ============================================================
+12:37:11 Saved: stage22_R_J_relation_to_stage21_7_archive.md
+12:37:11 ============================================================
+12:37:11 Stage22-R-M: Final report
+12:37:11 ============================================================
+12:42:37 ============================================================
+12:42:37 Stage22-R: ULTRA-FAST (memory-efficient)
+12:42:37 ============================================================
+12:42:37 Loading data...
+12:42:49 Merged: 5,748,143 rows, 1206 dates, 5563 symbols
+12:42:49 Load time: 12.7s
+12:42:50 Precomputing returns matrix...
+12:42:52 Returns matrix: 1206 dates x 5563 symbols
+12:42:52 Weekly reb: 255 dates, Monthly reb: 60 dates
+12:42:52 Precompute time: 2.7s
+12:42:52 Building ultra-fast backtest engine...
+12:42:52 ============================================================
+12:42:52 Stage22-R-C: Production-first factor evaluation (IS: 2020-2022)
+12:42:52 ============================================================
+12:42:57   1/15 fac_s17_128: dir=-1, 30bps Sharpe=1.11, ret=8.0%, dd=-5.3%, turn=0.10 (4.4s)
+12:43:01   2/15 fac_s17_128: dir=-1, 30bps Sharpe=1.34, ret=9.8%, dd=-5.3%, turn=0.15 (4.3s)
+12:43:06   3/15 fac_s17_128: dir=-1, 30bps Sharpe=1.27, ret=9.6%, dd=-5.4%, turn=0.20 (4.5s)
+12:43:10   4/15 fac_s17_128: dir=-1, 30bps Sharpe=0.82, ret=5.2%, dd=-4.2%, turn=0.06 (4.3s)
+12:43:15   5/15 fac_s17_141: dir=1, 30bps Sharpe=-2.86, ret=-12.8%, dd=-7.8%, turn=0.79 (4.9s)
+12:43:19   6/15 fac_s17_103: dir=1, 30bps Sharpe=-2.06, ret=-8.0%, dd=-6.3%, turn=0.50 (4.4s)
+12:43:24   7/15 fac_s17_049: dir=-1, 30bps Sharpe=0.86, ret=5.4%, dd=-4.7%, turn=0.18 (4.5s)
+12:43:29   8/15 fac_s17_049: dir=-1, 30bps Sharpe=0.97, ret=6.1%, dd=-4.7%, turn=0.23 (4.7s)
+12:43:33   9/15 fac_s17_049: dir=-1, 30bps Sharpe=0.92, ret=5.7%, dd=-4.5%, turn=0.13 (4.7s)
+12:43:38   10/15 fac_s17_049: dir=-1, 30bps Sharpe=1.08, ret=5.9%, dd=-3.8%, turn=0.09 (4.3s)
+12:43:42   11/15 fac_s17_105: dir=1, 30bps Sharpe=-1.53, ret=-6.5%, dd=-5.6%, turn=0.43 (4.7s)
+12:43:47   12/15 fac_s17_085: dir=1, 30bps Sharpe=-3.10, ret=-7.9%, dd=-4.8%, turn=0.27 (4.8s)
+12:43:52   13/15 fac_s17_107: dir=1, 30bps Sharpe=-2.21, ret=-7.6%, dd=-6.0%, turn=0.39 (4.8s)
+12:43:56   14/15 fac_s17_022: dir=1, 30bps Sharpe=-3.36, ret=-16.7%, dd=-10.4%, turn=0.76 (4.4s)
+12:44:01   15/15 fac_s17_082: dir=-1, 30bps Sharpe=1.65, ret=9.4%, dd=-4.0%, turn=0.25 (4.1s)
+12:44:01 Evaluation time: 68.4s
+12:44:01 Factors with valid backtests: 15
+12:44:01 Saved: stage22_R_C_factor_production_scores_IS.csv
+12:44:01 ============================================================
+12:44:01 Stage22-R-D: Production-first factor selection
+12:44:01 ============================================================
+12:44:01 Selected after STRICT filters: 0 factors
+12:44:01 Selected after RELAXED filters: 5 factors
+12:44:01   RELAXED fac_s17_082: score=6.9, 30bps Sharpe=1.65
+12:44:01   RELAXED fac_s17_128: score=6.6, 30bps Sharpe=0.82
+12:44:01   RELAXED fac_s17_128: score=4.8, 30bps Sharpe=1.11
+12:44:01   RELAXED fac_s17_128: score=4.4, 30bps Sharpe=1.27
+12:44:01   RELAXED fac_s17_128: score=4.2, 30bps Sharpe=1.34
+12:44:01 Saved: stage22_R_D_selected_production_factors.csv
+12:44:01 ============================================================
+12:44:01 Stage22-R-E: Portfolio design matrix
+12:44:01 ============================================================
+12:44:16   N=200 weekly 0bps: Sharpe=1.77
+12:44:32   N=200 weekly 10bps: Sharpe=1.63
+12:44:47   N=200 weekly 30bps: Sharpe=1.37
+12:45:04   N=200 monthly 0bps: Sharpe=9.11
+12:45:19   N=200 monthly 10bps: Sharpe=7.90
+12:45:35   N=200 monthly 30bps: Sharpe=5.50
+12:45:51   N=100 weekly 0bps: Sharpe=2.05
+12:46:07   N=100 weekly 10bps: Sharpe=1.92
+12:46:23   N=100 weekly 30bps: Sharpe=1.65
+12:46:39   N=100 monthly 0bps: Sharpe=9.85
+12:46:55   N=100 monthly 10bps: Sharpe=8.63
+12:47:13   N=100 monthly 30bps: Sharpe=6.22
+12:47:29   N=50 weekly 0bps: Sharpe=2.59
+12:49:02 ============================================================
+12:49:02 Stage22-R: ULTRA-FAST (memory-efficient)
+12:49:02 ============================================================
+12:49:02 Loading data...
+12:49:15 Merged: 5,748,143 rows, 1206 dates, 5563 symbols
+12:49:15 Load time: 13.7s
+12:49:16 Precomputing returns matrix...
+12:49:18 Returns matrix: 1206 dates x 5563 symbols
+12:49:18 Weekly reb: 255 dates, Monthly reb: 60 dates
+12:49:18 Precompute time: 2.7s
+12:49:18 Building ultra-fast backtest engine...
+12:49:18 ============================================================
+12:49:18 Stage22-R-C: Production-first factor evaluation (IS: 2020-2022)
+12:49:18 ============================================================
+12:49:22   1/15 fac_s17_128: dir=-1, 30bps Sharpe=1.11, ret=8.0%, dd=-5.3%, turn=0.10 (4.2s)
+12:49:27   2/15 fac_s17_128: dir=-1, 30bps Sharpe=1.34, ret=9.8%, dd=-5.3%, turn=0.15 (4.3s)
+12:49:31   3/15 fac_s17_128: dir=-1, 30bps Sharpe=1.27, ret=9.6%, dd=-5.4%, turn=0.20 (4.3s)
+12:49:35   4/15 fac_s17_128: dir=-1, 30bps Sharpe=0.82, ret=5.2%, dd=-4.2%, turn=0.06 (4.1s)
+12:49:40   5/15 fac_s17_141: dir=1, 30bps Sharpe=-2.86, ret=-12.8%, dd=-7.8%, turn=0.79 (4.4s)
+12:49:44   6/15 fac_s17_103: dir=1, 30bps Sharpe=-2.06, ret=-8.0%, dd=-6.3%, turn=0.50 (4.2s)
+12:49:49   7/15 fac_s17_049: dir=-1, 30bps Sharpe=0.86, ret=5.4%, dd=-4.7%, turn=0.18 (4.9s)
+12:49:53   8/15 fac_s17_049: dir=-1, 30bps Sharpe=0.97, ret=6.1%, dd=-4.7%, turn=0.23 (4.6s)
+12:49:58   9/15 fac_s17_049: dir=-1, 30bps Sharpe=0.92, ret=5.7%, dd=-4.5%, turn=0.13 (4.6s)
+12:50:02   10/15 fac_s17_049: dir=-1, 30bps Sharpe=1.08, ret=5.9%, dd=-3.8%, turn=0.09 (4.3s)
+12:50:06   11/15 fac_s17_105: dir=1, 30bps Sharpe=-1.53, ret=-6.5%, dd=-5.6%, turn=0.43 (4.2s)
+12:50:10   12/15 fac_s17_085: dir=1, 30bps Sharpe=-3.10, ret=-7.9%, dd=-4.8%, turn=0.27 (3.3s)
+12:50:13   13/15 fac_s17_107: dir=1, 30bps Sharpe=-2.21, ret=-7.6%, dd=-6.0%, turn=0.39 (3.3s)
+12:50:16   14/15 fac_s17_022: dir=1, 30bps Sharpe=-3.36, ret=-16.7%, dd=-10.4%, turn=0.76 (3.3s)
+12:50:20   15/15 fac_s17_082: dir=-1, 30bps Sharpe=1.65, ret=9.4%, dd=-4.0%, turn=0.25 (3.1s)
+12:50:20 Evaluation time: 61.5s
+12:50:20 Factors with valid backtests: 15
+12:50:20 Saved: stage22_R_C_factor_production_scores_IS.csv
+12:50:20 ============================================================
+12:50:20 Stage22-R-D: Production-first factor selection
+12:50:20 ============================================================
+12:50:20 Selected after STRICT filters: 0 factors
+12:50:20 Selected after RELAXED filters: 5 factors
+12:50:20   RELAXED fac_s17_082: score=6.9, 30bps Sharpe=1.65
+12:50:20   RELAXED fac_s17_128: score=6.6, 30bps Sharpe=0.82
+12:50:20   RELAXED fac_s17_128: score=4.8, 30bps Sharpe=1.11
+12:50:20   RELAXED fac_s17_128: score=4.4, 30bps Sharpe=1.27
+12:50:20   RELAXED fac_s17_128: score=4.2, 30bps Sharpe=1.34
+12:50:20 Saved: stage22_R_D_selected_production_factors.csv
+12:50:20 Pre-building combined rank matrix for selected factors...
+12:50:32 Combined rank matrix built
+12:50:32 ============================================================
+12:50:32 Stage22-R-E: Portfolio design matrix
+12:50:32 ============================================================
+12:50:32   N=200 weekly 0bps: Sharpe=1.77
+12:50:32   N=200 weekly 30bps: Sharpe=1.37
+12:50:32   N=200 monthly 0bps: Sharpe=9.11
+12:50:32   N=200 monthly 30bps: Sharpe=5.50
+12:50:32   N=100 weekly 0bps: Sharpe=2.05
+12:50:32   N=100 weekly 30bps: Sharpe=1.65
+12:50:32   N=100 monthly 0bps: Sharpe=9.85
+12:50:32   N=100 monthly 30bps: Sharpe=6.22
+12:50:32 Saved: stage22_R_E_portfolio_design_matrix_IS.csv
+12:50:32 ============================================================
+12:50:32 Stage22-R-F: Walk-forward validation
+12:50:32 ============================================================
+12:50:32   Fold 1: train 2020-01-01-2021-12-31, test 2022-01-01-2022-12-31
+12:50:32     Sharpe=5.08, ret=18.5%, dd=-0.5%
+12:50:32   Fold 2: train 2020-01-01-2022-12-31, test 2023-01-01-2023-12-31
+12:50:32     Sharpe=-0.26, ret=-0.8%, dd=-1.0%
+12:50:32   Fold 3: train 2021-01-01-2023-12-31, test 2024-01-01-2024-12-31
+12:50:32     Sharpe=-1.76, ret=-51.1%, dd=-14.5%
+12:50:32 Saved: stage22_R_F_walk_forward_results.csv
+12:50:32 WF avg: 1.02, min: -1.76
+12:50:32 ============================================================
+12:50:32 Stage22-R-G: OOS Holdout (2023-2024)
+12:50:32 ============================================================
+12:50:32 OOS 30bps Sharpe: -1.23
+12:50:32 Saved: stage22_R_G_oos_holdout_results.csv
+12:50:32 ============================================================
+12:50:32 Stage22-R-I: Final strategy selection
+12:50:32 ============================================================
+12:50:32 WF pass: False, OOS pass: False, Overall: False
+12:50:32 STATUS: REJECT_PRODUCTION_REDESIGN
+12:50:32 Saved: STAGE22_R_FINAL_CANDIDATE_STRATEGY.json
+12:50:32 ============================================================
+12:50:32 Stage22-R-H: Failure/success attribution
+12:50:32 ============================================================
+12:50:32 Saved: stage22_R_H_failure_or_success_attribution.md
+12:50:32 ============================================================
+12:50:32 Stage22-R-A: Problem diagnosis
+12:50:32 ============================================================
+12:50:32 Saved: stage22_R_A_problem_diagnosis.md
+12:50:32 ============================================================
+12:50:32 Stage22-R-J: Relation to Stage21.7 archive
+12:50:32 ============================================================
+12:50:32 Saved: stage22_R_J_relation_to_stage21_7_archive.md
+12:50:32 ============================================================
+12:50:32 Stage22-R-M: Final report
+12:50:32 ============================================================
+12:50:32 Saved: stage22_R_M_final_report.md
+12:50:32 ============================================================
+12:50:32 Stage22-R core execution complete
+12:50:32 ============================================================

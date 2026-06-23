@@ -1,0 +1,2 @@
+factor_id,direction,n_stocks,cost_bps,annual_return,annual_vol,sharpe,max_drawdown,avg_turnover,n_periods
+,1,200,30,-0.2531940138212961,0.20584745381963532,-1.2300079943818303,-0.14546733407254203,0.25522500000000004,100
