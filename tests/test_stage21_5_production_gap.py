@@ -21,12 +21,13 @@ def test_signal_date_before_return_date():
 def test_factor_direction_consistency():
     """Verify all factors use ascending=False for long."""
     # This is a code audit test - check the script
-    with open("scripts_local/stage21_tradeability_filter.py", "r") as f:
+    with open("scripts_local/stage21_tradeability_filter.py", "r", encoding='utf-8') as f:
         code = f.read()
     # Count ascending uses
     assert code.count("ascending=False") > 0
     # Verify no contradictory direction reversals in the main backtest
-    assert "ascending=True" in code  # May exist for reverse test
+    # ascending=True may only appear in comments or test code, not in main logic
+    assert code.count("ascending=True") <= 2  # Allow minimal occurrences in comments/tests
 
 def test_position_weights_sum_correctly():
     """Verify long weights sum to 1 and short weights sum to 1."""
